@@ -1,8 +1,8 @@
 ---
 ContentId: cf94b364-16ea-4eb7-97ee-b77377c139c3
-DateApproved: 10/22/2026
-SourceRevision: 58cc32b4bb67b4a139f0b293819a52a4a4cf3d7b
-MetaDescription: 在 Ash 中编辑和保存文件，在差异视图修改工作文件，查找替换、跳转代码、筛选问题，预览 Markdown 公式，并了解 Design 自动保存。
+DateApproved: 10/16/2026
+SourceRevision: 299b1e9fdbe489471ea4b945130be5891cb642dd
+MetaDescription: 在 Ash 中打开和保存文件，使用文件内查找、多光标、行号跳转和代码导航完成日常编辑。
 MetaSocialImage: ../../og.png
 Keywords:
   - Ash
@@ -148,56 +148,21 @@ Keywords:
 
 定义、引用、类型定义和实现跳转取决于当前文件的语言支持。命令不可用或没有结果时，先确认打开的是正确文件，并检查该语言功能是否已经可用；普通文本文件未必有符号导航结果。
 
-当前源码内置 Rust 语言支持，首次请求时可按需准备 `rust-analyzer`。Rust 工具链仍需在项目执行环境中准备。需要检查服务器、设置自己的程序路径或查看启动错误时，运行 **配置语言服务器**，按[语言服务器指南](/docs/configure/language-servers.md)处理。
+## 理解内置语言能力
 
-语法着色和语言服务是不同能力。内置语言使用 Tree-sitter 提供基础着色；看到颜色不代表该语言已经具备定义、引用或诊断服务。当前高亮不运行 TextMate 语法，旧的 `tokenColors`、`textMateRules` 和 `.tmTheme` 配置不再适用。需要调整代码颜色时，使用当前主题及 `editor.semanticTokenColorCustomizations.rules`，见[调整设置](/docs/configure/settings.md)。
+Ash 内置了更多语言的文件识别、语法高亮、括号与注释规则，以及适用的折叠和代码片段。例如，近期新增或扩展的范围包括：
 
-## 从问题面板定位错误
+| 文件类型 | 示例 |
+| --- | --- |
+| 项目语言 | Go、Python、Ruby、PHP、Swift、Dart、R、Julia、Clojure、Groovy、CoffeeScript、Perl |
+| 配置和构建文件 | JSON/JSONC/JSONL、代码片段文件、TOML、YAML、XML、INI/Properties、SQL、Starlark/Bazelrc |
+| 开发记录 | Git ignore、提交说明、rebase 计划、Diff/Patch、Log |
 
-**Problems**（问题）集中显示当前语言功能提供的错误、警告、信息和提示。选择底部面板中的 **Problems**，或选择状态栏的问题计数，打开列表。
+具体能力随语言包而异。比如 Clojure 包含 EDN 和 Babashka 文件，Groovy 包含 Gradle 和 Jenkinsfile，PHP 可以高亮 PHP 标签外的 HTML。Markdown 代码围栏也会复用相应语言的高亮能力。
 
-1. 在面板标题栏的 **Filter problems**（筛选问题）中输入错误消息、文件名或路径的一部分。
-2. 选择输入框内的 **Filter**（筛选）按钮，勾选要查看的 **Errors**、**Warnings**、**Information** 或 **Hints**。
-3. 展开对应文件，选择问题条目，跳到它的行列位置。
-4. 修改并保存文件，再查看诊断是否更新。
+文件识别或高亮成功，只能说明相应编辑能力可用。跨文件补全、类型诊断、语义重命名和定义导航还取决于该语言的能力提供者、语言服务器及项目环境；新增内置语言包不能等同于完整语言服务器支持。
 
-**Collapse All**（全部折叠）收起文件分组。**Copy Problems**（复制问题）将当前筛选结果复制为文本，包含文件路径、行列、严重级别、消息和诊断来源，适合粘贴到问题报告或 Agent 对话中。折叠文件分组不会把其中匹配的问题排除在复制结果之外。
-
-显示没有匹配项时，选择 **Clear Filters**（清除筛选），同时恢复文本和严重级别筛选。**当前没有问题**表示没有收到诊断，不表示已经运行所有测试；没有诊断且尚未打开项目时，列表会提示先打开文件夹。
-
-## 打开文件夹链接
-
-从工作台打开当前工作区内、可访问的文件夹链接时，Ash 在 **Explorer** 中定位该目录，而不是把目录当作文本文件。桌面 Agents 窗口还可把工作区外的本地目录交给系统文件管理器显示；浏览器入口没有这一系统路径，远端目录也不能当作本机目录处理。链接不会自动添加工作区根或授予读取权限。终端检测链接有自己的处理规则，见[从输出打开目录](/docs/terminal/basics.md#从输出打开文件、目录和链接)。
-
-## 阅读内联提示和功能限制
-
-把光标放在已有内联提示的代码行，从命令面板运行 **Read Line with Inlay Hints**，可在无障碍视图中阅读这一行和已有提示。没有提示时会播报相应说明；此操作不修改文件，也不会要求语言服务重新生成提示。提示是否可用取决于当前语言服务和编辑器设置。
-
-状态栏出现 **Language features limited** 时，悬停查看当前文件的颜色装饰或折叠区域实际显示数量。选择该项可打开相关限制设置；两项都触及限制时先打开颜色装饰设置。`editor.colorDecoratorsLimit` 和 `editor.foldingMaximumRegions` 只调整这些显示能力的上限，不代表文件内容被截断，也不保证提高上限后仍有相同性能。
-
-## 使用缩略图导航
-
-在设置中搜索 `editor.minimap`，启用缩略图后可点击或拖动缩略图，滚动到文件中的对应位置。`editor.minimap.autohide` 默认 `none`，始终显示；`mouseover` 仅在指针移入时显示，`scroll` 在滚动时显示。隐藏缩略图不隐藏正文。
-
-`editor.minimap.maxColumn` 控制绘制的最大列数，`editor.minimap.scale` 可设为 `1` 到 `3`。使用 `editor.minimap.showRegionSectionHeaders` 和 `editor.minimap.showMarkSectionHeaders` 控制章节标题；命名区域需要语言配置支持，MARK 标题取决于注释和匹配规则。可以通过 `sectionHeaderFontSize`、`sectionHeaderLetterSpacing` 和 `markSectionHeaderRegex` 对应的 `editor.minimap.*` 设置调整显示，不会修改源码。
-
-## 预览 Markdown 和数学公式
-
-打开 Markdown 文件后，可以从命令面板运行 **Open Preview to the Side**，在旁边查看渲染结果。**Reopen as Rich Text** 切换到富文本编辑，**Reopen as Source** 回到源码编辑。预览只用于查看；编辑后仍要保存文件。
-
-内置 **Markdown Math** 扩展为 Markdown 预览、富文本和聊天提供公式渲染。可以先在 Markdown 中试写：
-
-```markdown
-行内公式：$E = mc^2$。
-
-$$
-\frac{a}{b}
-$$
-```
-
-也支持 `\(...\)`、`\[...\]` 和完整的 `math` 围栏代码块。普通代码示例、转义后的分隔符和未完成的公式保持原文显示。
-
-设置 `markdown.math.enabled` 控制公式渲染，默认开启。需要自定义 TeX 宏时，使用 `markdown.math.macros`。扩展被禁用、后端不可用或某条公式无法渲染时，会保留公式源码；这不会阻止 Markdown 源码编辑。浏览器入口的 Markdown 预览和公式功能需要可用且已授权的后端，离线语法着色不等于公式渲染可用。
+打开文件后若没有预期高亮，先核对语言模式和相关扩展是否启用；若缺少补全或诊断，再检查相应语言服务和项目配置。Markdown 公式的独立扩展与禁用后的显示方式见[Markdown 数学公式](/docs/editing/markdown.md)。
 
 ## 并排查看两个位置
 
@@ -205,7 +170,7 @@ $$
 
 从搜索结果打开的文件可能处于预览标签页。如果想保留这个标签页，右键标签并选择 **Keep Open**。需要重新打开刚关闭的文件时，使用 **Reopen Closed Editor**，默认快捷键是 `Ctrl+Shift+T`（macOS：`Cmd+Shift+T`）。
 
-需要把文件放到另一块显示器时，可以[把编辑器移至或复制到独立窗口](/docs/editing/workspaces.md#把编辑器放到单独窗口)。复制编辑器窗口仍然编辑同一份文件内容。
+需要把编辑器移到另一块屏幕时，可以打开[独立编辑器窗口并启用紧凑模式](/docs/getstarted/user-interface.md#把编辑器放到独立窗口)。
 
 ## 常见问题
 

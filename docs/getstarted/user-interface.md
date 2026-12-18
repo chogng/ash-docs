@@ -1,7 +1,7 @@
 ---
 ContentId: 900938ac-f311-461e-8d2a-4f989712a0a5
-DateApproved: 10/23/2026
-SourceRevision: 4c1c0c50ae3c10a639879faa44b2409bcbc8c7f2
+DateApproved: 10/16/2026
+SourceRevision: 299b1e9fdbe489471ea4b945130be5891cb642dd
 MetaDescription: 认识 Ash 编辑器和 Agents 窗口，切换 Chat 与 Code，显示文件和更改，并调整侧栏、面板和编辑器布局。
 MetaSocialImage: ../../og.png
 Keywords:
@@ -140,12 +140,19 @@ Keywords:
 
 ### 改变外观
 
-在设置中搜索 `workbench.layoutStyle`：
+在设置中搜索 `workbench.experimental.modernUI`。**现代界面**默认开启，编辑器窗口中的侧栏和面板显示为圆角浮动区域。关闭后，各区域贴边衔接。智能体窗口始终保留独立布局。
 
-- **Modern** 使用分开的浮动区域，是默认样式
-- **Flat** 使用贴边衔接的区域
+要缩小间距，可将 **布局密度**（`window.density.layout`）设为 **紧凑**。现代界面的面板间距会消失，智能体窗口的标题栏也会变矮。
 
-外观变化不替你选择项目或创建任务。更多设置方法见[调整设置](/docs/configure/settings.md)。
+更多设置方法见[调整设置](/docs/configure/settings.md)。
+
+## 把编辑器放到独立窗口
+
+需要把文件放到另一块屏幕时，聚焦该编辑器，在命令面板运行 **Move to New Window**；想保留原窗口中的标签时，使用 **Copy to New Window**。复制编辑器不会另存一份文件，两个窗口仍指向同一个文件。
+
+独立编辑器窗口提供 **开启紧凑模式（Turn On Compact Mode）** 和 **关闭紧凑模式（Turn Off Compact Mode）**，可从窗口的布局菜单选择。也可以在独立窗口中运行 **切换窗口紧凑模式（Toggle Window Compact Mode）**。
+
+紧凑模式在只有一个编辑器组、一个标签时收起标签栏和状态栏，保留居中的窗口标题与窗口操作。增加标签或分组后会恢复导航；再次回到单标签时，按该窗口的紧凑模式选择显示。此选项作用于当前独立窗口。
 
 ## 打开和离开 Agents 窗口
 
@@ -164,33 +171,19 @@ Agents 窗口标题栏的工作区切换器提供 **Chat / Agents** 和 **Code**
 
 这两个入口共用当前选择的会话、导航历史和未发送草稿。切换布局后可以继续同一任务，不必再次提交消息。**Back** 和 **Forward** 按钮用于返回之前查看的会话；只有存在可返回的记录时才可用。
 
-选择左侧的**新建**（**New**）会在当前 Chat 或 Code 工作区创建会话；连接多个宿主时先选择宿主，取消选择不会创建会话。Chat 和 Code 都有分组会话侧栏；也可以选择 **搜索** 按名称查找会话、项目和计划。具体步骤见[会话与任务](/docs/agents/sessions.md)。
+需要新任务或历史会话时，使用左侧会话列表，具体步骤见[会话与任务](/docs/agents/sessions.md)。
 
-## 打开项目、ChatGPT 和自动化
+## 使用 ChatGPT 和 Creator 页面
 
-左侧导航随标题栏选中的工作区改变：
+活动栏中的 **ChatGPT** 打开 ChatGPT 会话，侧栏提供新聊天、搜索和历史列表。底部输入区提供添加文件、模型选择、听写，以及随草稿状态变化的发送或语音按钮。需要刷新时，右键 **ChatGPT 活动图标 → 刷新（Reload）**，也可以执行 **ChatGPT: Reload**。原底部 **More actions / Connect** 入口已移除。完整步骤见[使用 ChatGPT](/docs/agents/chatgpt.md)。
 
-| 入口 | 用途 |
-| --- | --- |
-| Chat 中的**项目**（**Projects**） | 按名称和目标组织文件、文件夹引用；操作步骤见[组织项目素材](/docs/editing/workspaces.md#在-agents-中组织项目资料) |
-| Chat 中的 **ChatGPT** | 打开 ChatGPT 对话、置顶和项目分组，选择模型、添加附件或进行语音对话 |
-| Code 中的 **Automations** | 创建、查看和管理定时任务；是否出现取决于当前连接是否支持自动化 |
+**Creator → Design** 打开设计画布。Design 的顶部工作空间操作栏和底部状态行已收起；绘图工具仍在底部，图层和属性仍可使用。打开设计、保存副本、导出 SVG 和保存失败后的重试入口位于画布右键菜单。Design 自动保存和恢复草稿，其他 Creator 模式仍需手动保存，详见[保存和恢复 Design](/docs/creator/design.md)。
 
-ChatGPT 侧栏的 **Pinned**、各项目和 **Recent** 分组管理 ChatGPT 历史，不是本地开发会话列表。搜索只筛选已经加载的历史。具体步骤见[使用 ChatGPT](/docs/agents/chatgpt.md)。
+## 查看账号和进入设置
 
-需要重复执行一个任务时，打开[自动化任务](/docs/agents/automations.md)查看时间、执行位置和运行结果。
+Agents 活动栏的账号菜单显示已取得的账号信息，提供 **Settings**、相应账号的退出操作和 **Return to Workbench**。登录与模型连接的具体步骤见[模型与账号](/docs/configure/models.md)。
 
-## 打开协作频道和通话
-
-在 Agents 窗口先切换到 **Code**，再从左侧导航选择**协作**（**Collab**）；也可以从命令面板执行 **Open Collab**。普通编辑器窗口仍从活动栏进入协作。**Channels（频道）** 用于浏览频道和打开共享笔记，连接与权限说明见[协作频道与共享笔记](/docs/editing/channels.md)。
-
-当前构建和窗口提供通话服务时，协作侧栏中还显示 **Calls（通话）**。命令 **Open Calls** 会打开协作侧栏并聚焦通话视图。已连接的通话中，所有者可以关联正在远程协作的文档，参与者可用独立的文档邀请打开它。具体步骤见[在通话中关联共享文档](/docs/editing/call-documents.md)。
-
-## 查看 Agent 执行记录
-
-在开发会话的操作菜单中选择 **显示 Agent 调试日志**（**Show Agent Debug Logs**），或从命令面板执行 **显示 Agent 调试日志**（**Show Agent Debug Logs**） 打开记录编辑器。**Show Agent Output** 打开该会话的输出摘要，便于从工具、错误和用量记录跳转到详细事件。
-
-当前界面没有独立的 Agent 调试日志活动栏入口或会话侧栏。查看记录不会自动开始新任务；具体检查方法见[Agent 调试日志](/docs/agents/trace.md)。
+ChatGPT 页面使用外部管理的 ChatGPT 登录，其当前实现不查询账号身份，也不会在登录变化时自动清空聊天和草稿。账号菜单显示的身份不能用来确认 ChatGPT 页面正在使用哪个账号。切换外部登录后，先核对页面加载的会话，再继续发送。
 
 ## 在 Code 中查看文件和更改
 

@@ -1,7 +1,7 @@
 ---
 ContentId: 9672d99a-bb4e-4f5c-bbbc-c7e16f687b21
-DateApproved: 10/17/2026
-SourceRevision: bb040bb5cd00070a375e88fdcc7d05fc01ab6d58
+DateApproved: 10/16/2026
+SourceRevision: 299b1e9fdbe489471ea4b945130be5891cb642dd
 MetaDescription: 在 Ash 桌面应用和 Ash Code 中配置 API 密钥、连接订阅账号、添加自定义供应商，并选择和验证模型。
 MetaSocialImage: ../../og.png
 ---
@@ -84,6 +84,14 @@ GLM 的顺序是 BigModel Coding Plan、Z.AI Coding Plan、BigModel Start Plan�
 
 Kimi Desktop、Kimi Code CLI 的本机登录也与 Ash 的 Kimi 订阅登录分开。如果模型列表出现 `kimi-desktop/…` 或 `kimi-cli/…`，这些连接的凭据需要在对应原应用中维护；Ash 的 Kimi 订阅页与 `/usage` 不代表这两条外部连接的状态。
 
+### Agents 活动栏中的 ChatGPT 页面
+
+活动栏的 **ChatGPT** 页面连接 ChatGPT 网页会话，使用外部管理的登录状态。这里的消息、文件附件和语音对话不使用上文配置的 OpenAI 开发者 API 密钥，也不创建 Ash Agent 任务。Agent 的订阅连接和这个页面需要分别检查可用性。
+
+当前页面不提供原底部的 **Connect** 操作。更新外部登录后，右键 ChatGPT 活动图标，选择 **刷新（Reload）**，再核对加载的会话。页面不会检测账号切换，也不会因此自动清空原来的聊天和未发送草稿；账号菜单中的姓名或套餐不能确认该页面当前使用的身份。
+
+文件上传、听写和语音的操作见[使用 ChatGPT](/docs/agents/chatgpt.md)。听写使用所选听写服务的配置，与 ChatGPT 语音通话分别设置。
+
 ## 5. 选择模型并验证连接
 
 ### 桌面应用
@@ -153,7 +161,7 @@ Kimi Desktop、Kimi Code CLI 的本机登录也与 Ash 的 Kimi 订阅登录分�
 
 ### ChatGPT 提示先在 Codex 登录
 
-在运行 Ash 后端的同一主机上更新 Codex 的 ChatGPT 登录，然后回到 Ash 的 ChatGPT 入口重新连接。仅在另一台机器或浏览器中登录 ChatGPT，不能替代这个本机登录。不要手动复制令牌到 API key 输入框。
+如果提示来自 Agent 的订阅连接，在运行 Ash 后端的同一主机上更新 Codex 的 ChatGPT 登录，然后回到对应的账号连接入口重新连接。仅在另一台机器或浏览器中登录 ChatGPT，不能替代这个本机登录。不要手动复制令牌到 API key 输入框。活动栏 ChatGPT 网页会话的登录与刷新方式见前文。
 
 ### 账号已连接，但模型列表为空或加载失败
 

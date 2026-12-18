@@ -1,7 +1,6 @@
 ---
 ContentId: 0d20f0c8-43c1-4c3f-a69a-79f8c9b558e1
-DateApproved: 10/21/2026
-SourceRevision: 5566e94df54b21c9458b3be0e6eb5a16a1f45d7f
+DateApproved: 10/16/2026
 MetaDescription: 选择 Ash 的桌面工作台或终端界面，配置模型并开始第一个开发任务。
 MetaSocialImage: ../../og.png
 Keywords:
@@ -22,6 +21,8 @@ Keywords:
 - [继续已有工作](/docs/agents/sessions.md)：恢复会话、补充要求，或为新目标创建会话。
 - [认识界面和调整布局](/docs/getstarted/user-interface.md)：找到编辑器、Agents 窗口和常用面板。
 - [打开和管理项目](/docs/editing/workspaces.md)：打开文件夹、选择目录权限和使用多根工作区。
+- [使用 ChatGPT](/docs/agents/chatgpt.md)：浏览网页会话、添加文件、听写文字和开始语音对话。
+- [保存和恢复 Design](/docs/creator/design.md)：自动保留设计草稿，并保存副本或导出。
 - [从源码运行](/docs/getstarted/run-from-source.md)：准备开发环境，启动桌面应用或 Ash Code。
 
 ## 选择适合你的入口
