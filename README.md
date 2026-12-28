@@ -1,4 +1,4 @@
-# Ash 使用指南
+# Ash 文档
 
 Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次使用时，先[连接模型](docs/configure/models.md)，再[打开项目](docs/editing/workspaces.md)，跟着[第一个任务](docs/getstarted/first-task.md)检查一次修改。
 
@@ -31,4 +31,4 @@ Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次
 - **诊断**　[故障排查](docs/support/troubleshooting.md) · [查看 Agent 调试日志](docs/agents/trace.md)
 - **工程博客**　[一次 diff 点击的性能复盘](docs/blog/scm-diff-latency.md)
 
-[Ash 源码](https://github.com/chogng/ash) · [文档仓库](https://github.com/chogng/ash-docs) · [编辑指南](CONTRIBUTING.md)
+[Ash 源码](https://github.com/chogng/ash) · [文档仓库](https://github.com/chogng/ash-docs) · [编辑指南](https://github.com/chogng/ash-docs/blob/main/CONTRIBUTING.md)

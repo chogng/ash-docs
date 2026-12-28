@@ -1,3 +1,5 @@
 title: Ash 文档
 description: Ash 桌面端、命令行与扩展开发指南
 lang: zh-CN
+github:
+  license: false
