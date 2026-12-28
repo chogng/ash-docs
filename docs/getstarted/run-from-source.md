@@ -1,16 +1,3 @@
----
-ContentId: 9bf1c576-5af4-43c5-a84b-5a8272c69a2c
-DateApproved: 10/19/2026
-SourceRevision: 07b3dc0e2512d7163e14068c8d0ce3b6337d76be
-MetaDescription: 准备仓库指定的 Rust、Node.js 和 pnpm 环境，从源码启动 Ash 桌面工作台、终端界面或浏览器开发界面。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - 源码
-  - 安装
-  - pnpm
-  - Rust
----
 # 从源码运行 Ash
 
 如果需要自行构建 Ash，先按源码仓库的构建指南准备环境，再选择桌面或终端入口。本文提供入口导航；具体工具版本和平台依赖以你检出的源码版本为准。
@@ -24,7 +11,7 @@ git clone https://github.com/chogng/ash.git
 cd ash
 ```
 
-阅读该版本的 [构建指南](https://github.com/chogng/ash/blob/main/docs/build.md)，完成工具链与依赖准备。不要把文档仓库的 `npm run serve` 当作 Ash 产品启动命令。
+阅读该版本的 [构建指南](https://github.com/chogng/ash/blob/main/docs/build.md)，完成工具链与依赖准备。
 
 ## 准备与源码匹配的环境
 
@@ -62,4 +49,6 @@ just ash-code
 
 ## 开始使用
 
-启动应用后还需要配置模型供应商和有效凭据。接下来阅读[开始第一个任务](/docs/getstarted/first-task.md)。
+启动应用后还需要配置模型供应商和有效凭据。接下来阅读[开始第一个任务](first-task.md)。
+
+[返回文档目录](../../)

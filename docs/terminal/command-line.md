@@ -1,24 +1,10 @@
----
-ContentId: e5f4e518-9ec7-43cc-b3a8-3df5f21e60be
-DateApproved: 10/19/2026
-SourceRevision: 07b3dc0e2512d7163e14068c8d0ce3b6337d76be
-MetaDescription: 使用 Ash Code 命令行启动终端或桌面、运行单次问答和非交互任务，保存 JSONL 与执行记录，并按退出码安全续接会话。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash Code
-  - CLI
-  - 命令行
-  - ask
-  - exec
-  - 自动化
----
 # 使用 Ash Code 命令行
 
 在项目目录运行 `ash` 可以打开交互式终端界面。需要一次提问并拿到回答时使用 `ash ask`；需要控制超时、保存执行事件或续接任务时使用 `ash exec`。这两个非交互入口都会创建或使用已保存的会话。
 
 ## 开始前先确认入口
 
-本文假设你已有可运行的 Ash Code CLI，并已配置可用的[模型与账号](/docs/configure/models.md)。先检查当前版本支持的命令：
+本文假设你已有可运行的 Ash Code CLI，并已配置可用的[模型与账号](../configure/models.md)。先检查当前版本支持的命令：
 
 ```sh
 ash --version
@@ -29,7 +15,7 @@ ash exec --help
 
 帮助和版本查询不会启动后台服务。后续问答、任务执行和会话管理会连接当前配置目录的共享后台；尚未运行时可能启动它。桌面与 CLI 使用同一个配置目录时可以查看同一批会话。
 
-找不到 `ash` 时，先检查已有安装的可执行文件位置和 `PATH`。从源码使用的入口见[从源码运行](/docs/getstarted/run-from-source.md)；`just ash-code` 是源码仓库的启动任务，不是 `ash code` 子命令。本文不保证某个平台或版本已有可下载的安装包。
+找不到 `ash` 时，先检查已有安装的可执行文件位置和 `PATH`。从源码使用的入口见[从源码运行](../getstarted/run-from-source.md)；`just ash-code` 是源码仓库的启动任务，不是 `ash code` 子命令。本文不保证某个平台或版本已有可下载的安装包。
 
 `PATH` 中的 `ash` 由独立 CLI 的安装和更新流程维护。桌面应用不再提供安装或卸载 `ash` 命令到 `PATH` 的命令；需要从终端打开桌面应用时，使用 `ash app`。
 
@@ -80,7 +66,7 @@ ash ask "用两句话解释 Git 的工作区与暂存区。"
 ash ask "只阅读 README.md，概括项目启动步骤和需要的环境变量。不要修改文件、安装依赖或运行启动命令；资料不足就说明缺什么。"
 ```
 
-重要：`ash ask` 是简化的非交互命令，底层使用 Agent 模式，不等同于界面里的只读 **Ask** 模式。上面的文字表达任务要求，不提供文件写保护。它仍可使用当前权限允许的工具；默认遇到需要交互批准的操作会中断。需要产品层面的只读调查限制时，在交互界面选择 **Ask**，并检查[权限与批准](/docs/configure/permissions.md)。
+重要：`ash ask` 是简化的非交互命令，底层使用 Agent 模式，不等同于界面里的只读 **Ask** 模式。上面的文字表达任务要求，不提供文件写保护。它仍可使用当前权限允许的工具；默认遇到需要交互批准的操作会中断。需要产品层面的只读调查限制时，在交互界面选择 **Ask**，并检查[权限与批准](../configure/permissions.md)。
 
 `ask` 没有模型、超时、续接或 JSONL 选项。它使用已有模型配置，默认单轮超时为 60 秒。需要调整这些条件时使用 `exec`。
 
@@ -177,7 +163,7 @@ exit "$status"
 
 给 `exec` 增加 `--trace-output ash-run/trace.json` 和 `--changes-output ash-run/changes.json` 可以另存诊断资料。先创建父目录，使用本次运行专属路径；同名文件会被覆盖。
 
-Trace 导出包含该会话的线程记录与可用诊断信息，不限于最后一条回答。变更导出是本轮记录到的变更集合 JSON，不是可直接应用的补丁，也不会自动提交或推送。阅读[查看 Agent 调试日志](/docs/agents/trace.md)和[Git 更改与提交](/docs/sourcecontrol/overview.md)了解检查方式。
+Trace 导出包含该会话的线程记录与可用诊断信息，不限于最后一条回答。变更导出是本轮记录到的变更集合 JSON，不是可直接应用的补丁，也不会自动提交或推送。阅读[查看 Agent 调试日志](../agents/trace.md)和[Git 更改与提交](../sourcecontrol/overview.md)了解检查方式。
 
 导出发生在执行结果返回之后。导出失败仍会使命令返回失败，即使任务本身已完成；此时不要为了重取文件直接重跑整个任务。先检查错误和已有会话，避免重复操作。
 
@@ -229,6 +215,8 @@ ash fork SESSION_ID THREAD_ID --title "独立调查"
 * `ask` 拒绝 `--model` 或 `--jsonl`：这些是 `exec` 选项，换用对应入口。
 * 非交互任务总在审批处停止：检查任务是否需要人工确认；自动审查仍可能需要人介入，不要用绕过权限来掩盖问题。
 * 找不到会话：确认使用原来的配置目录，并从 `ash sessions` 重新取得真实标识。
-* 模型、账号或后台连接失败：运行 `ash doctor` 查看诊断，再阅读[故障排查](/docs/support/troubleshooting.md)。
+* 模型、账号或后台连接失败：运行 `ash doctor` 查看诊断，再阅读[故障排查](../support/troubleshooting.md)。
 
 更多逐项参数以你安装版本的 `ash <命令> --help` 为准。不要把其他 Agent CLI 的参数直接用于 Ash。
+
+[返回文档目录](../../)

@@ -1,15 +1,3 @@
----
-ContentId: 6e308775-006a-4c56-8c73-1f55d2dfe090
-DateApproved: 10/20/2026
-SourceRevision: 54bfa432c6618bfd9d7076fd556669c2f8c08a9f
-MetaDescription: 在 Ash 中搜索项目文本，限制文件范围，检查结果，并通过替换预览安全地修改多个文件。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - 项目搜索
-  - 替换预览
-  - 正则表达式
----
 # 搜索与替换项目内容
 
 使用 Ash 的 **Search** 视图，可以查找工作区多个文件中的文本、按路径缩小范围，并检查批量替换。完成本指南后，你可以从一次搜索定位到代码，再只应用需要的修改。
@@ -20,7 +8,7 @@ Keywords:
 
 批量替换前，尤其要检查受影响文件中已有的未保存修改。项目替换会尝试保存受影响的已有文件，这些文件中已有的其他编辑也可能一并保存；未命名文本仍保留为未保存草稿。建议先确认已有工作，或在版本控制中留下便于比较的基线。
 
-只查找当前文本文件时，使用[编辑器内的查找与替换](/docs/editing/editing-and-navigation.md)。`.ash-doc`、Academic 论文和频道笔记中的正文使用[文档查找与替换](/docs/editing/documents.md#查找和替换文档文字)；不要用项目批量替换直接改写结构化文档的内部数据。本文介绍工作区范围的搜索，使用英文界面名称说明入口。
+只查找当前文本文件时，使用[编辑器内的查找与替换](editing-and-navigation.md)。Word 等结构化文件应在[对应编辑器](documents.md)里编辑正文。项目批量替换适用于工作区文本文件。
 
 ## 运行第一次项目搜索
 
@@ -142,5 +130,7 @@ Keywords:
 
 ## 下一步
 
-- [编辑文件与导航代码](/docs/editing/editing-and-navigation.md)
-- [让 Agent 协助处理项目](/docs/getstarted/first-task.md)
+- [编辑文件与导航代码](editing-and-navigation.md)
+- [让 Agent 协助处理项目](../getstarted/first-task.md)
+
+[返回文档目录](../../)

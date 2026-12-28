@@ -1,21 +1,8 @@
----
-ContentId: 04b3a201-fbf7-4302-acd4-151bdfe4c4ee
-DateApproved: 10/23/2026
-SourceRevision: 651cde77fa0c33b1afe1d60e068a8e98c824ef4c
-MetaDescription: 在 Ash 中通过 $name 选择 Skill，创建项目 SKILL.md，并管理来源、启用状态和按需加载的参考资料。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - Skill
-  - 自定义
-  - 工作流
-  - SKILL.md
----
 # 使用 Skills 扩展工作流
 
 Skill 把一类任务的工作方法、验证步骤和参考资料组织在一起。需要反复执行代码检查、编写文档或生成特定产物时，你可以选择已有 Skill，也可以为项目创建自己的 Skill。
 
-持续适用的项目约定使用[指令](/docs/customize/instructions.md)；“这类任务应按哪些步骤完成”使用 Skill。当前 Ash 没有独立的 `.prompt.md` 提示词文件机制，可复用任务可以保存为 Skill。
+持续适用的项目约定使用[指令](instructions.md)；“这类任务应按哪些步骤完成”使用 Skill。当前 Ash 没有独立的 `.prompt.md` 提示词文件机制，可复用任务可以保存为 Skill。
 
 ## 选择已有 Skill
 
@@ -140,7 +127,7 @@ Ash 还可以依据任务文字，高置信且唯一地自动选择受信任的�
 
 启用表示 Skill 可以被选择，不表示每轮都会执行。已经开始的任务使用固定版本；中途修改该版本的文件可能使继续读取失败，不能依赖编辑文件来改变运行中的要求。禁用后的技能也不会因此撤回已经开始的任务。
 
-Skill 只提供工作方法。它不能授予文件、网络或凭据权限，也不能覆盖适用的用户和项目规则。即使文件头包含 `allowed-tools`，它也只是作者的提示，不是权限授权。相关说明见[权限与批准](/docs/configure/permissions.md)。
+Skill 只提供工作方法。它不能授予文件、网络或凭据权限，也不能覆盖适用的用户和项目规则。即使文件头包含 `allowed-tools`，它也只是作者的提示，不是权限授权。相关说明见[权限与批准](../configure/permissions.md)。
 
 ## 排查 Skill 问题
 
@@ -159,7 +146,9 @@ Skill 只提供工作方法。它不能授予文件、网络或凭据权限，�
 
 ## 下一步
 
-- [设置项目和个人指令](/docs/customize/instructions.md)
-- [用 MCP 添加外部工具](/docs/customize/mcp-servers.md)
-- [了解工具执行与结果](/docs/reference/tools.md)
-- [用 Advisor 检查方案](/docs/agents/advisor.md)
+- [设置项目和个人指令](instructions.md)
+- [用 MCP 添加外部工具](mcp-servers.md)
+- [了解工具执行与结果](../reference/tools.md)
+- [用 Advisor 检查方案](../agents/advisor.md)
+
+[返回文档目录](../../)

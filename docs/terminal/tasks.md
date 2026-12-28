@@ -1,10 +1,3 @@
----
-ContentId: 7fe357a2-f162-4a0f-9629-5c1dc91b4776
-DateApproved: 10/18/2026
-SourceRevision: ff00a9e3063613ddde2dc6226aaaa9a86addd983
-MetaDescription: 在 Ash 中通过快速选择器运行项目任务，从模板配置 tasks.json，设置任务终端分屏和自动运行，并排查参数与权限问题。
-MetaSocialImage: ../../og.png
----
 # 运行和配置任务
 
 任务把项目中的构建、检查和测试命令保存为可重复运行的操作。本指南介绍如何运行任务、配置执行目录和终端布局，以及在确认项目可信后启用打开文件夹时的自动任务。
@@ -110,8 +103,7 @@ Ash 会发现 `.vscode/tasks.json` 中版本为 `2.0.0` 的任务、`package.jso
 
 此操作把应用级用户设置 `task.allowAutomaticTasks` 改为 `on`，适用于受信任的工作区。也可以在设置中搜索该 ID；默认值为 `off`。
 
-> [!IMPORTANT]
-> 在已经打开的受信任工作区中启用后，符合条件的任务会立即启动。以后打开工作区或重新加载窗口也可能再次运行，因此不要把必须逐次确认的发布、删除或付款命令设为自动任务。
+> **注意**　在已经打开的受信任工作区中启用后，符合条件的任务会立即启动。以后打开工作区或重新加载窗口也可能再次运行，因此不要把必须逐次确认的发布、删除或付款命令设为自动任务。
 
 同一次进入工作区时，已经启动的自动任务不会因刷新任务列表或信任状态通知而重复启动。要关闭自动运行，再次执行 **管理自动任务** 并选择 **禁止自动任务**。
 
@@ -127,6 +119,8 @@ Ash 会发现 `.vscode/tasks.json` 中版本为 `2.0.0` 的任务、`package.jso
 
 ## 下一步
 
-* [使用集成终端](/docs/terminal/basics.md)。
-* [打开和管理项目](/docs/editing/workspaces.md)。
-* [了解权限与批准](/docs/configure/permissions.md)。
+* [使用集成终端](basics.md)。
+* [打开和管理项目](../editing/workspaces.md)。
+* [了解权限与批准](../configure/permissions.md)。
+
+[返回文档目录](../../)

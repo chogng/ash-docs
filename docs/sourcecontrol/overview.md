@@ -1,10 +1,3 @@
----
-ContentId: 8d2ef182-7021-4bf8-a27f-f60ef7a97e71
-DateApproved: 10/16/2026
-SourceRevision: 299b1e9fdbe489471ea4b945130be5891cb642dd
-MetaDescription: 在 Ash 中查看 Git 更改、比较文件、选择暂存内容并提交，管理本地分支，以及获取、拉取和推送远端更新。
-MetaSocialImage: ../../og.png
----
 # 使用 Git 管理代码更改
 
 Ash 的 Git 侧栏可以查看文件更改、选择下一次提交的内容，以及浏览提交历史。本指南带你完成一次从检查更改到提交、推送的工作流程，也介绍分支切换和常见错误的处理方式。
@@ -82,9 +75,9 @@ Git 侧栏检查当前仓库的工作文件、暂存区和提交。聊天输入�
 
 **Conversation Changes** 是固定检查点的只读审阅，后续工作文件变化不会改写已打开的比较。提示对话已变化或 **Changes unavailable** 时，重新打开更改入口重试。工作区增删行数旁的 `*` 表示不包含无法按文本比较的文件，这些文件仍计入文件数。
 
-先确认自己是在检查工作区状态，还是复查对话结果，再选择暂存和提交操作。更多说明见[检查当前对话的文件更改](/docs/agents/sessions.md#检查当前对话的文件更改)。
+先确认自己是在检查工作区状态，还是复查对话结果，再选择暂存和提交操作。更多说明见[检查当前对话的文件更改](../agents/sessions.md#检查当前对话的文件更改)。
 
-已关联 GitHub PR 的 Agent 会话还可以查看检查注释、下载作业日志、重新运行作业，或发送修复请求。操作和重试前的注意事项见[查看和处理 CI 检查](/docs/agents/sessions.md#查看和处理-ci-检查)。
+已关联 GitHub PR 的 Agent 会话还可以查看检查注释、下载作业日志、重新运行作业，或发送修复请求。操作和重试前的注意事项见[查看和处理 CI 检查](../agents/sessions.md#查看和处理-ci-检查)。
 
 ## 选择要提交的内容
 
@@ -249,7 +242,8 @@ GitHub HTTPS 操作可以使用 Ash 已登录的 GitHub 凭据，由 `github.git
 
 ## 下一步
 
-* [使用集成终端](/docs/terminal/basics.md)。
-* [开始第一个任务](/docs/getstarted/first-task.md)。
-* [了解权限与批准](/docs/configure/permissions.md)。
+* [使用集成终端](../terminal/basics.md)。
+* [开始第一个任务](../getstarted/first-task.md)。
+* [了解权限与批准](../configure/permissions.md)。
 
+[返回文档目录](../../)

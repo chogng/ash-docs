@@ -1,47 +1,34 @@
-# Ash Docs
+# Ash 使用指南
 
-This repository owns the public Ash documentation and the lightweight site that previews it. Product source code and engineering architecture remain in [chogng/ash](https://github.com/chogng/ash).
+Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次使用时，先[连接模型](docs/configure/models.md)，再[打开项目](docs/editing/workspaces.md)，跟着[第一个任务](docs/getstarted/first-task.md)检查一次修改。
 
-## Repository layout
+## 开始使用
 
-* `docs/` contains task-oriented Markdown articles and the explicit `toc.json` navigation.
-* `index.html` configures the Docsify browser-side Markdown renderer.
-* `build/` contains the Docsify navigation generator and Ash-specific validation and publishing helpers.
-* [`CONTRIBUTING.md`](CONTRIBUTING.md) describes the single-maintainer workflow for maintaining and publishing the site.
+- **入门**　[第一个任务](docs/getstarted/first-task.md) · [认识界面与布局](docs/getstarted/user-interface.md) · [从源码运行](docs/getstarted/run-from-source.md) · [Ash Code 命令行](docs/terminal/command-line.md)
+- **编辑代码**　[项目与工作区](docs/editing/workspaces.md) · [编辑与导航](docs/editing/editing-and-navigation.md) · [项目搜索与替换](docs/editing/search-and-replace.md) · [语言服务器](docs/configure/language-servers.md)
+- **运行与调试**　[使用集成终端](docs/terminal/basics.md) · [运行和配置任务](docs/terminal/tasks.md) · [调试程序](docs/debugging/overview.md) · [SSH 远端项目](docs/remote/ssh.md)
+- **版本控制**　[Git 更改与提交](docs/sourcecontrol/overview.md)
 
-## Local development
+## 使用 Agent
 
-Install Node.js 22.13 or later, then run:
+- **对话与任务**　[Agent 概览](docs/agents/overview.md) · [会话与任务](docs/agents/sessions.md) · [定时任务](docs/agents/automations.md) · [Advisor 顾问](docs/agents/advisor.md)
+- **模型与权限**　[模型与账号](docs/configure/models.md) · [权限与批准](docs/configure/permissions.md) · [ChatGPT Web 插件](docs/agents/chatgpt.md)
+- **配置 Agent**　[项目与个人指令](docs/customize/instructions.md) · [Skills](docs/customize/skills.md) · [MCP 服务器](docs/customize/mcp-servers.md) · [工具](docs/reference/tools.md)
 
-```bash
-npm install
-npm run serve
-```
+## 创作与协作
 
-Open `http://localhost:3000`. Like `vscode-docs`, the serve command generates the sidebar and then starts Docsify directly from the repository root.
+- **作品**　[作品、版本和存储](docs/creator/artifacts.md) · [编辑和导出文档](docs/editing/documents.md) · [Design 保存与恢复](docs/creator/design.md) · [Markdown 数学公式](docs/editing/markdown.md)
+- **资料与标注**　[读取 PDF 和添加引用](docs/editing/pdf-and-references.md) · [内置浏览器与网站密码](docs/editing/browser.md) · [截图与标注](docs/editing/screenshots.md)
+- **团队协作**　[协作频道与共享笔记](docs/editing/channels.md) · [通话中的共享文档](docs/editing/call-documents.md)
 
-## Maintenance and publishing
+## 自定义与扩展开发
 
-This is a single-maintainer repository. Work directly on `main`; pull requests are not required. Keep commits focused, run the verification suite before pushing, and use a short-lived branch only for risky or long-running work.
+- **工作台**　[设置](docs/configure/settings.md) · [键盘快捷方式](docs/configure/keyboard-shortcuts.md) · [颜色和动态背景](docs/customize/themes.md)
+- **扩展开发**　[选择扩展方式](docs/extensions/overview.md) · [第一个 Mod](docs/extensions/first-mod.md) · [构建 SDK 扩展](docs/extensions/sdk.md)
 
-A push to `main` runs validation and deploys the generated static site to GitHub Pages. Pull requests validate without deploying. Set the repository Pages source to GitHub Actions before the first deployment. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the maintenance and verification checklist.
+## 排查问题
 
-## Validate a change
+- **诊断**　[故障排查](docs/support/troubleshooting.md) · [查看 Agent 调试日志](docs/agents/trace.md)
+- **工程博客**　[一次 diff 点击的性能复盘](docs/blog/scm-diff-latency.md)
 
-```bash
-npm run check-docs
-npm run lint
-npm test
-```
-
-Or run the complete suite with:
-
-```bash
-npm run verify
-```
-
-Every published page must appear in `docs/toc.json` and include `ContentId`, `DateApproved`, `MetaDescription`, and `MetaSocialImage` frontmatter. The checks reject unlisted pages, duplicate content IDs, broken local links, and missing article structure. Docsify strips the frontmatter in the browser before rendering the article.
-
-## Content ownership
-
-Write for people using Ash. Keep implementation contracts, crate responsibilities, migration plans, and internal architecture in the Ash source repository. When product behavior changes, update the source implementation and this repository in the same change window without copying internal design documents into the public site.
+[Ash 源码](https://github.com/chogng/ash) · [文档仓库](https://github.com/chogng/ash-docs) · [编辑指南](CONTRIBUTING.md)

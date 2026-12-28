@@ -1,15 +1,3 @@
----
-ContentId: 35ea49c9-2f95-4e5c-bba0-36f8c5be8c3a
-DateApproved: 10/16/2026
-SourceRevision: 299b1e9fdbe489471ea4b945130be5891cb642dd
-MetaDescription: 在 Ash 的 Markdown 和聊天中书写数学公式，配置公式开关与宏，并了解扩展禁用、不可用或公式错误时的源码回退。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - Markdown
-  - 数学公式
-  - LaTeX
----
 # 在 Markdown 中书写数学公式
 
 Ash 的 Markdown 预览、富文本编辑和聊天使用独立的 Markdown Math 扩展渲染数学公式。你可以在文档中保留 LaTeX 源码，同时查看排版结果。
@@ -42,7 +30,7 @@ E = mc^2
 
 ## 开关和自定义宏
 
-在设置中搜索以下 ID，或通过[用户设置 JSON](/docs/configure/settings.md)编辑：
+在设置中搜索以下 ID，或通过[用户设置 JSON](../configure/settings.md)编辑：
 
 | 设置 | 用途 |
 | --- | --- |
@@ -70,5 +58,7 @@ E = mc^2
 
 ## 下一步
 
-- [编辑文件和检查语言能力](/docs/editing/editing-and-navigation.md)
-- [查找和调整设置](/docs/configure/settings.md)
+- [编辑文件和检查语言能力](editing-and-navigation.md)
+- [查找和调整设置](../configure/settings.md)
+
+[返回文档目录](../../)

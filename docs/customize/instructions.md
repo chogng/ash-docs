@@ -1,19 +1,6 @@
----
-ContentId: f2ce04d6-d0f7-4eff-a3e8-220c0295561a
-DateApproved: 10/9/2026
-SourceRevision: 2e6f27585f3fe1676eb1f5ec32c140bed175697c
-MetaDescription: 为 Ash 配置项目和个人指令，使用 AGENTS.md、ASH.md 与按文件匹配的规则，并核验加载时机和优先级。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - 项目指令
-  - AGENTS.md
-  - ASH.md
-  - 自定义
----
 # 为项目设置指令
 
-把项目约定保存为指令，可以减少每次聊天都要重复说明的内容。适合保存的内容包括目录职责、测试入口、代码约定和不能破坏的兼容性要求。针对一类任务的多步工作流程，可以使用 [Skills](/docs/customize/skills.md)。
+把项目约定保存为指令，可以减少每次聊天都要重复说明的内容。适合保存的内容包括目录职责、测试入口、代码约定和不能破坏的兼容性要求。针对一类任务的多步工作流程，可以使用 [Skills](skills.md)。
 
 本页先创建一份项目指令，再把只适用于部分文件的规则拆开，最后检查规则是否按预期生效。
 
@@ -180,6 +167,8 @@ $create-instructions 把“完成后说明已运行和未运行的检查”保�
 
 ## 下一步
 
-- [用 Skills 保存可复用工作流程](/docs/customize/skills.md)
-- [了解权限与批准](/docs/configure/permissions.md)
-- [了解工具执行与结果](/docs/reference/tools.md)
+- [用 Skills 保存可复用工作流程](skills.md)
+- [了解权限与批准](../configure/permissions.md)
+- [了解工具执行与结果](../reference/tools.md)
+
+[返回文档目录](../../)

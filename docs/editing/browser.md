@@ -1,19 +1,8 @@
----
-ContentId: 5d0f7cf2-37b9-4e44-98f2-6394b4126e4b
-DateApproved: 10/19/2026
-SourceRevision: 07b3dc0e2512d7163e14068c8d0ce3b6337d76be
-MetaDescription: 在 Ash 内置浏览器中保存、填充和管理网站密码，了解分步登录、系统加密、浏览器存储范围与清除数据的影响。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - 浏览器
-  - 网站密码
----
 # 内置浏览器与网站密码
 
 在 Ash 桌面应用中打开网站后，你可以选择保存登录密码，在下次登录时填充，并在设置中搜索、替换或删除已保存的账号。本文说明操作入口、支持的登录形式和存储边界。
 
-本文依据 2026 年 10 月 19 日核对的主分支源码，不代表已发布安装包包含这些功能。使用前请核对你的版本；需要源码环境时，参见[从源码运行](/docs/getstarted/run-from-source.md)。
+本文依据 2026 年 10 月 19 日核对的主分支源码，不代表已发布安装包包含这些功能。使用前请核对你的版本；需要源码环境时，参见[从源码运行](../getstarted/run-from-source.md)。
 
 ## 打开网站并选择存储范围
 
@@ -102,6 +91,8 @@ Ash 可以识别先输入用户名、再输入密码的登录流程。在同一�
 
 ## 下一步
 
-* [调整 Ash 设置](/docs/configure/settings.md)
-* [了解 Agent 浏览器工具与页面共享](/docs/reference/tools.md)
-* [检查权限与批准](/docs/configure/permissions.md)
+* [调整 Ash 设置](../configure/settings.md)
+* [了解 Agent 浏览器工具与页面共享](../reference/tools.md)
+* [检查权限与批准](../configure/permissions.md)
+
+[返回文档目录](../../)

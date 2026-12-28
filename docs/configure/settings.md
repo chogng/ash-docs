@@ -1,10 +1,3 @@
----
-ContentId: 58729fcf-6f7b-4a34-81d1-34b24c97d0c0
-DateApproved: 10/16/2026
-SourceRevision: 299b1e9fdbe489471ea4b945130be5891cb642dd
-MetaDescription: 在 Ash 中查找和修改设置，理解实验性与预览标签，组合成熟度和已修改筛选，并编辑用户设置 JSON。
-MetaSocialImage: ../../og.png
----
 # 调整设置
 
 使用 Ash 设置改变编辑器和界面的工作方式。先选择用户、工作区或文件夹范围，再通过图形界面或对应的 JSON 文件修改普通设置。语言服务器等专用管理页面有各自的配置范围。
@@ -15,7 +8,7 @@ MetaSocialImage: ../../og.png
 
 打开 **Ash 设置**（英文界面为 **Ash Settings**）。默认快捷键为 Windows/Linux 的 `Ctrl+,`，macOS 的 `⌘+,`。也可以从左侧管理菜单进入设置，或在命令面板中搜索命令名称。
 
-如果快捷键被更改，使用[键盘快捷方式](/docs/configure/keyboard-shortcuts.md)查找当前绑定。
+如果快捷键被更改，使用[键盘快捷方式](keyboard-shortcuts.md)查找当前绑定。
 
 ### 选择默认设置编辑器
 
@@ -180,7 +173,7 @@ MetaSocialImage: ../../og.png
 
 截图设置分为 **屏幕截图** 和 **代码截图**，各自显示当前快捷键。选择 **修改快捷键** 会打开对应命令：**截图：截取屏幕** 或 **截图：生成代码图片**。代码截图还可调整边距、缩放、背景、行号、窗口装饰、文件名和透明背景。
 
-屏幕权限指引在发起屏幕截图时出现，生成代码图片不需要录屏权限。截图无障碍帮助位于 **辅助功能** 分类。具体操作参见[截图与标注](/docs/editing/screenshots.md)。
+屏幕权限指引在发起屏幕截图时出现，生成代码图片不需要录屏权限。截图无障碍帮助位于 **辅助功能** 分类。具体操作参见[截图与标注](../editing/screenshots.md)。
 
 ## 配置听写
 
@@ -201,7 +194,7 @@ MetaSocialImage: ../../og.png
 
 先聚焦当前可见的 Chat 或 Cowork 输入框，再运行 **听写消息**（**Dictate message**）。它把识别文字写入输入框，不会自动发送。停止后检查文字，再自行发送；隐藏或切换对话会取消本次录音。
 
-需要按住录音时，在[键盘快捷方式](/docs/configure/keyboard-shortcuts.md)中为 **听写：按住录音**（**Dictation: Hold to record**）设置快捷键。录音开始后，按住至少半秒再松开可完成转写；短按会丢弃录音。模型或麦克风仍在准备时松开也会取消，不会稍后自动录音。仅从命令面板执行这个按住命令不会开始录音。
+需要按住录音时，在[键盘快捷方式](keyboard-shortcuts.md)中为 **听写：按住录音**（**Dictation: Hold to record**）设置快捷键。录音开始后，按住至少半秒再松开可完成转写；短按会丢弃录音。模型或麦克风仍在准备时松开也会取消，不会稍后自动录音。仅从命令面板执行这个按住命令不会开始录音。
 
 桌面的 **启动语音模式**（**Start Voice Mode**）是另一条入口：它在最近聚焦且仍可见的 Chat 中开启实时语音对话，而不是只把文字放进草稿。先确认目标对话与语音配置；听写模型设置不等于实时对话模型设置。
 
@@ -209,7 +202,7 @@ MetaSocialImage: ../../og.png
 
 在编辑器窗口的设置中搜索 `workbench.panel.defaultLocation`，选择工具面板默认位于 `left`、`right`、`top` 或 `bottom`，默认是底部。它用于新工作区，已有工作区保留保存的位置。
 
-要立即移动当前面板，使用[面板位置命令](/docs/getstarted/user-interface.md#显示或放大底部工具)。Agents 窗口使用自己的面板位置记录，不随编辑器窗口的这个默认设置改变。
+要立即移动当前面板，使用[面板位置命令](../getstarted/user-interface.md#显示或放大底部工具)。Agents 窗口使用自己的面板位置记录，不随编辑器窗口的这个默认设置改变。
 
 ## 调整长行和差异视图
 
@@ -228,7 +221,7 @@ MetaSocialImage: ../../og.png
 
 差异视图使用 `diffEditor.wordWrap`，默认 `inherit`，继承上述模式和对应语言的配置，包括 `wordWrapColumn` 与 `bounded`。设为 `on` 或 `off` 可以单独控制比较视图的换行。相关设置保存后会更新已经打开的比较。
 
-需要在比较视图中显示语言服务提供的操作或引用信息时，开启 `diffEditor.codeLens`，默认关闭。它只控制显示，仍需要当前语言提供 CodeLens。如何在比较中编辑工作文件，见[编辑文件与导航代码](/docs/editing/editing-and-navigation.md#在差异视图中修改工作文件)。
+需要在比较视图中显示语言服务提供的操作或引用信息时，开启 `diffEditor.codeLens`，默认关闭。它只控制显示，仍需要当前语言提供 CodeLens。如何在比较中编辑工作文件，见[编辑文件与导航代码](../editing/editing-and-navigation.md#在差异视图中修改工作文件)。
 
 ## 调整代码高亮
 
@@ -251,11 +244,11 @@ MetaSocialImage: ../../og.png
 
 ## 设置内置浏览器工具
 
-在设置中搜索 `workbench.browser.enableChatTools` 可控制 Agent 的内置浏览器工具。`workbench.browser.enableCDP` 是独立的高级选项，默认关闭。开启前先了解[浏览器工具](/docs/reference/tools.md)和[权限与批准](/docs/configure/permissions.md)。浏览网页、填写表单和管理已保存密码，见[内置浏览器与网站密码](/docs/editing/browser.md)。
+在设置中搜索 `workbench.browser.enableChatTools` 可控制 Agent 的内置浏览器工具。`workbench.browser.enableCDP` 是独立的高级选项，默认关闭。开启前先了解[浏览器工具](../reference/tools.md)和[权限与批准](permissions.md)。浏览网页、填写表单和管理已保存密码，见[内置浏览器与网站密码](../editing/browser.md)。
 
 ## 配置代码语言支持
 
-在 **编辑器 > 语言服务器** 中，或运行 **配置语言服务器**（**Configure Language Servers**），可以检查语言服务器、启用或停用服务器，以及填写自行安装的可执行程序路径。Rust 的按需准备、日志和高级 JSON 用法见[配置语言服务器](/docs/configure/language-servers.md)。
+在 **编辑器 > 语言服务器** 中，或运行 **配置语言服务器**（**Configure Language Servers**），可以检查语言服务器、启用或停用服务器，以及填写自行安装的可执行程序路径。Rust 的按需准备、日志和高级 JSON 用法见[配置语言服务器](language-servers.md)。
 
 这份配置保存到所连接 App Server 的 profile，与普通用户设置 JSON 分开。选择 **工作区目录** 只改变服务器检查范围，不创建该文件夹专用的覆盖。
 
@@ -273,7 +266,7 @@ MetaSocialImage: ../../og.png
 
 需要在之后的窗口中继续使用某个记录级别时，在 **输出** 面板选择支持记录级别控制的通道，先设置级别，再在同一菜单中选择 **设为默认**。这项偏好属于当前界面 profile 的启动配置，不是普通用户设置 JSON 中的设置键。
 
-扩展通道的默认值只用于该扩展；没有扩展归属的通道保存通用默认值。没有保存值或启动覆盖时，默认级别是 `info`。当前仍沿用旧默认值的日志来源会跟随更新，显式指定级别或已经单独调整为其他级别的来源不会统一改变。如何区分记录级别与显示筛选，见[用输出日志定位问题](/docs/support/troubleshooting.md#用输出日志定位问题)。
+扩展通道的默认值只用于该扩展；没有扩展归属的通道保存通用默认值。没有保存值或启动覆盖时，默认级别是 `info`。当前仍沿用旧默认值的日志来源会跟随更新，显式指定级别或已经单独调整为其他级别的来源不会统一改变。如何区分记录级别与显示筛选，见[用输出日志定位问题](../support/troubleshooting.md#用输出日志定位问题)。
 
 ## 当前配置范围
 
@@ -297,5 +290,7 @@ MetaSocialImage: ../../og.png
 
 ## 下一步
 
-- [设置键盘快捷方式](/docs/configure/keyboard-shortcuts.md)
-- [理解权限与批准](/docs/configure/permissions.md)
+- [设置键盘快捷方式](keyboard-shortcuts.md)
+- [理解权限与批准](permissions.md)
+
+[返回文档目录](../../)

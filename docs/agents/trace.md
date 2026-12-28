@@ -1,9 +1,3 @@
----
-ContentId: 1dded25b-3d3c-4d5c-9dbb-247c87a69f44
-DateApproved: 12/19/2026
-MetaDescription: 在 Ash 中打开 Agent 调试日志，查看已保存的对话和工具调用，按需记录模型请求与响应，并导出或导入捕获文件。
-MetaSocialImage: ../../og.png
----
 # 查看 Agent 调试日志
 
 Agent 调试日志按线程（Thread）、轮次（Turn）和事件展示已保存的执行历史。可以查看哪一步失败、工具返回了什么，以及子任务如何关联。查看日志不会重跑任务，也不需要开启详细记录。
@@ -213,7 +207,8 @@ Hook 的状态记录与详细进程正文分开保存。正文缺失或被截断
 
 ## 下一步
 
-* [理解会话与任务](/docs/agents/sessions.md)。
-* [检查工具活动](/docs/reference/tools.md)。
-* [调整设置](/docs/configure/settings.md)。
+* [理解会话与任务](sessions.md)。
+* [检查工具活动](../reference/tools.md)。
+* [调整设置](../configure/settings.md)。
 
+[返回文档目录](../../)

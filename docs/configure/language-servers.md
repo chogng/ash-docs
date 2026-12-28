@@ -1,15 +1,3 @@
----
-ContentId: c284f60a-f383-4a70-8b84-37c186e70db7
-DateApproved: 10/22/2026
-SourceRevision: 8d2c6b0f88d59a030d0d89cef5bd91c344fe4aac
-MetaDescription: 在 Ash 中配置语言服务器，使用内置 Rust 支持，添加自己的可执行程序，并检查语言诊断、日志和配置范围。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - LSP
-  - Rust
-  - rust-analyzer
----
 # 配置语言服务器
 
 语言服务器提供代码补全、定义和引用跳转、诊断等语言能力。本指南帮助你检查服务器状态、使用内置 Rust 支持，或配置已经安装的语言服务器。
@@ -46,7 +34,7 @@ Keywords:
 
 1. 在项目所在的执行环境中准备 Rust 工具链，确认 `cargo` 和 `rustc` 可用。
 2. 打开包含 `Cargo.toml` 的项目和 Rust 源文件。
-3. 使用代码补全或[定义跳转](/docs/editing/editing-and-navigation.md#查看定义和引用)，并观察状态栏中的服务器状态。
+3. 使用代码补全或[定义跳转](../editing/editing-and-navigation.md#查看定义和引用)，并观察状态栏中的服务器状态。
 4. 首次准备失败时，打开对应日志，检查网络、平台和运行环境。
 
 托管下载清单覆盖 macOS、Linux GNU 和 Windows MSVC 的 x64 与 arm64。其他平台需要自行准备兼容的服务器。下载 `rust-analyzer` 不会安装或修复 `cargo`、`rustc` 或项目依赖。
@@ -55,7 +43,7 @@ Keywords:
 
 ### 按工作区调整 Rust 选项
 
-Rust 集成会读取当前目录生效的 `rust-analyzer` 设置树，包括用户、工作区和文件夹设置，传给该目录的语言服务器。使用普通[设置](/docs/configure/settings.md)调整 Rust 语言选项时，先确认设置范围；多根工作区中的不同文件夹可以有不同的有效值。
+Rust 集成会读取当前目录生效的 `rust-analyzer` 设置树，包括用户、工作区和文件夹设置，传给该目录的语言服务器。使用普通[设置](settings.md)调整 Rust 语言选项时，先确认设置范围；多根工作区中的不同文件夹可以有不同的有效值。
 
 相关设置变化后，受影响的服务器会使用新配置重新启动；删除覆盖后重新采用剩余范围的有效值。Rust 初始化选项也会使用这些值，不只在服务器已经启动后发送。这里不改变服务器的启停、程序路径和安装来源，也不表示其他语言服务器自动支持同样的设置映射。
 
@@ -116,8 +104,8 @@ Rust 集成会读取当前目录生效的 `rust-analyzer` 设置树，包括用�
 
 ## 下一步
 
-* [调整编辑器设置](/docs/configure/settings.md)
-* [理解权限与批准](/docs/configure/permissions.md)
-* [调试程序](/docs/debugging/overview.md)
+* [调整编辑器设置](settings.md)
+* [理解权限与批准](permissions.md)
+* [调试程序](../debugging/overview.md)
 
-
+[返回文档目录](../../)

@@ -1,10 +1,3 @@
----
-ContentId: 3ca52998-cb12-4e63-a706-1bd7ed93918d
-DateApproved: 10/22/2026
-SourceRevision: 58cc32b4bb67b4a139f0b293819a52a4a4cf3d7b
-MetaDescription: 在 Ash Code 工作台调试 Rust、JavaScript 和其他程序，配置 Node.js 自动附加，使用断点、单步、变量和服务就绪操作。
-MetaSocialImage: ../../og.png
----
 # 调试程序
 
 在 Ash 桌面应用的 Code 工作台中，打开 **运行和调试** 侧栏，你可以启动程序，在断点处暂停，检查变量，再逐步执行。你可以使用可选内置 LLDB 扩展按需准备 CodeLLDB，使用 JavaScript 调试扩展，或自行配置 DAP 调试适配器。本文带你准备 `.vscode/launch.json`，启动调试并排查常见问题。
@@ -15,7 +8,7 @@ MetaSocialImage: ../../og.png
 
 调试适配器连接 Ash 与具体语言的调试器。先确认：
 
-1. 已在 Ash 中打开项目文件夹，当前环境允许读取项目的可执行配置和执行进程。只运行你信任的配置。权限说明见[目录与执行权限](/docs/configure/permissions.md)。
+1. 已在 Ash 中打开项目文件夹，当前环境允许读取项目的可执行配置和执行进程。只运行你信任的配置。权限说明见[目录与执行权限](../configure/permissions.md)。
 2. 待调试程序及其依赖已准备好。编译型项目需要带调试信息的可执行文件；修改源码后应重新构建。
 3. 选择适合项目的适配器来源：内置 LLDB 或 JavaScript 调试扩展、自行安装的适配器，或受支持的已安装调试扩展。
 
@@ -28,7 +21,7 @@ MetaSocialImage: ../../og.png
 * `lldb`：使用 CodeLLDB。首次启动这类配置时，Ash 下载固定版本的完整平台运行包，校验 SHA-256，再解压到执行环境的缓存。打开 Rust 文件或发现初始配置不会触发下载。
 * `lldb-dap`：使用你自行安装的 LLVM 适配器。通过 `debug.lldb.adapterPath` 和 `debug.lldb.adapterArgs` 设置命令及参数，这条路径不会自动安装 LLVM。
 
-CodeLLDB 的运行包清单包含 Windows x64、Linux x64 与 arm64、macOS x64 与 arm64。运行包条目不代表 Ash 支持所有对应设备：Ash 的 macOS 版本仅支持 Apple Silicon（ARM64），不支持 Intel Mac。运行 Ash 前先核对[支持的平台与环境要求](/docs/getstarted/run-from-source.md)。
+CodeLLDB 的运行包清单包含 Windows x64、Linux x64 与 arm64、macOS x64 与 arm64。运行包条目不代表 Ash 支持所有对应设备：Ash 的 macOS 版本仅支持 Apple Silicon（ARM64），不支持 Intel Mac。运行 Ash 前先核对[支持的平台与环境要求](../getstarted/run-from-source.md)。
 
 首次准备需要可用网络和可写缓存目录。状态栏显示下载量、校验和解压进度；选择该状态项可以取消，失败时可以重试。键盘用户可以运行 **LLDB：安装或重试调试器** 或 **LLDB：取消调试器安装**，详细信息在 **LLDB** 输出通道中。
 
@@ -150,7 +143,7 @@ int main(void) {
 }
 ```
 
-在该项目的[集成终端](/docs/terminal/basics.md)中编译：
+在该项目的[集成终端](../terminal/basics.md)中编译：
 
 ```sh
 clang -g -O0 debug-hello.c -o debug-hello
@@ -229,7 +222,7 @@ Ash 要求 `version` 为 `0.2.0`，配置包含非空的 `name`、`type`，以�
 | 单步跳出 | `Shift+F11` | 执行到当前函数返回 |
 | 停止 | `Shift+F5` | 结束当前调试会话 |
 
-实际停靠位置由适配器和调试信息决定。若系统占用了功能键，可以使用按钮或[调整快捷键](/docs/configure/keyboard-shortcuts.md)。
+实际停靠位置由适配器和调试信息决定。若系统占用了功能键，可以使用按钮或[调整快捷键](../configure/keyboard-shortcuts.md)。
 
 在 C 示例的断点处按一次 **单步跳过** 后，程序应移到后面的语句，`answer` 从 `40` 变成 `42`。如果修改了示例值，以当前源码及重新编译后的程序为准。
 
@@ -345,7 +338,8 @@ Ash 要求 `version` 为 `0.2.0`，配置包含非空的 `name`、`type`，以�
 
 ## 下一步
 
-* [使用集成终端](/docs/terminal/basics.md)。
-* [配置目录与执行权限](/docs/configure/permissions.md)。
-* [调整快捷键](/docs/configure/keyboard-shortcuts.md)。
+* [使用集成终端](../terminal/basics.md)。
+* [配置目录与执行权限](../configure/permissions.md)。
+* [调整快捷键](../configure/keyboard-shortcuts.md)。
 
+[返回文档目录](../../)

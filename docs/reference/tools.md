@@ -1,17 +1,3 @@
----
-ContentId: 98ae542b-fdfd-4a30-8952-c7de17f0e705
-DateApproved: 10/19/2026
-SourceRevision: 07b3dc0e2512d7163e14068c8d0ce3b6337d76be
-MetaDescription: 在 Ash 中查找与选择聊天工具，查看文件、命令、浏览器、MCP 和 Advisor 的执行结果，并处理权限、连接和工具失败。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - 工具
-  - 文件
-  - 命令
-  - MCP
-  - Advisor
----
 # 工具
 
 工具让 Ash Agent 读取信息、修改工作区、运行验证和访问外部系统。本页帮助你辨认工具用途，并通过执行记录检查 Agent 的结论。实际可用工具取决于当前产品、会话和已启用的能力。
@@ -46,13 +32,13 @@ Keywords:
 
 ## 使用浏览器工具
 
-在提供内置浏览器的桌面宿主中，Agent 可以打开任务页面、读取页面状态、截图、导航和操作控件，也可以悬停、拖动、处理页面对话框或运行受限的 Playwright 页面脚本。浏览器工具的截图针对网页；捕获整个桌面请使用[截图与标注](/docs/editing/screenshots.md)。 需要手动浏览网页、保存或管理网站账号时，参见[内置浏览器与网站密码](/docs/editing/browser.md)。
+在提供内置浏览器的桌面宿主中，Agent 可以打开任务页面、读取页面状态、截图、导航和操作控件，也可以悬停、拖动、处理页面对话框或运行受限的 Playwright 页面脚本。浏览器工具的截图针对网页；捕获整个桌面请使用[截图与标注](../editing/screenshots.md)。 需要手动浏览网页、保存或管理网站账号时，参见[内置浏览器与网站密码](../editing/browser.md)。
 
 * 普通浏览器工具由 `workbench.browser.enableChatTools` 控制，默认开启。关闭后会取消浏览器操作、关闭 Agent 页面并撤销共享页面访问。
 * Playwright 页面脚本在指定页面中运行，没有 Node.js、任意本地文件或其他页面的访问能力。
 * 需要更深入的网页检查时，可开启 **Allow advanced browser control (CDP)** 设置，对应 `workbench.browser.enableCDP`，默认关闭。
 
-高级 CDP 工具包括发送协议命令、读取事件和关闭 CDP 连接。它们限定于当前任务的隔离 Agent 页面与上下文，不能用来控制 Ash 工作台或普通用户页面。启用该设置不等于批准每一项动作，网络和文件访问仍受任务权限限制。完整边界见[浏览器控制与文件上传](/docs/configure/permissions.md#浏览器控制与文件上传)。
+高级 CDP 工具包括发送协议命令、读取事件和关闭 CDP 连接。它们限定于当前任务的隔离 Agent 页面与上下文，不能用来控制 Ash 工作台或普通用户页面。启用该设置不等于批准每一项动作，网络和文件访问仍受任务权限限制。完整边界见[浏览器控制与文件上传](../configure/permissions.md#浏览器控制与文件上传)。
 
 ## 一次工具调用包含什么
 
@@ -65,11 +51,11 @@ Keywords:
 | 执行结果 | 工具实际返回了什么，是否成功、失败或取消 |
 | Agent 回复 | 主模型如何解释结果，以及准备采取什么下一步 |
 
-工具名称本身不决定权限。对文件、网络或外部系统的影响取决于具体参数，完整说明见[权限与批准](/docs/configure/permissions.md)。
+工具名称本身不决定权限。对文件、网络或外部系统的影响取决于具体参数，完整说明见[权限与批准](../configure/permissions.md)。
 
 ## 检查工具活动
 
-在当前会话的工具活动中查看调用参数和结果；需要更完整的执行记录时，打开[Agent 调试日志](/docs/agents/trace.md)。重点核对：
+在当前会话的工具活动中查看调用参数和结果；需要更完整的执行记录时，打开[Agent 调试日志](../agents/trace.md)。重点核对：
 
 * 文件路径是否属于要处理的项目。
 * 搜索结果是否覆盖关键文件，是否需要继续读取。
@@ -79,17 +65,13 @@ Keywords:
 
 命令输出中出现测试名称，不等于测试已经通过；只看到启动信息，也不等于操作已完成。结果未知时，先检查实际状态。
 
-### ChatGPT 中的工具活动
-
-[独立 ChatGPT 页面](/docs/agents/chatgpt.md)把同一轮的工具调用、结果和进度汇总为一条持续更新的执行记录。展开摘要，再展开具体步骤，可查看原始输入和结果；失败步骤会保留标记。
-
-回答开始时，执行记录会自动收起一次。你可以再次展开查看，后续回答更新不会再次关闭手动展开的记录。读取历史聊天时也可查看这些活动。ChatGPT 的活动记录与本地 Agent 调试日志 分别展示各自的会话。
+[ChatGPT Web](../agents/chatgpt.md)同步的是网页内容。排查本地 Agent 的工具调用请查看[调试日志](../agents/trace.md)。
 
 ## 查看顾问结果
 
 桌面工作台将 `advisor` 调用与结果合并到 **Advisor** 卡片中。展开可查看建议和结果提供的模型、问题、对话序列与用量；聚焦标题后按 `Enter` 展开或收起。Ash Code 在工具结果中显示建议。
 
-顾问没有自己的工具，不能自行读取新文件或执行建议。主模型发起咨询后可以继续验证并执行任务；手动 `/advisor <问题>` 显示结果后等待你的要求。命令与限制见 [Advisor 文档](/docs/agents/advisor.md)。
+顾问没有自己的工具，不能自行读取新文件或执行建议。主模型发起咨询后可以继续验证并执行任务；手动 `/advisor <问题>` 显示结果后等待你的要求。命令与限制见 [Advisor 文档](../agents/advisor.md)。
 
 ## 工具不可用或失败时
 
@@ -105,9 +87,11 @@ Keywords:
 
 ## 扩展工作方法和工具
 
-[Skills](/docs/customize/skills.md) 提供说明、脚本和参考资料，通过 `$name` 选择；[MCP 服务器](/docs/customize/mcp-servers.md) 提供外部工具。Skill 启用或 MCP 配置保存，都不会自动授权其后续操作。
+[Skills](../customize/skills.md) 提供说明、脚本和参考资料，通过 `$name` 选择；[MCP 服务器](../customize/mcp-servers.md) 提供外部工具。Skill 启用或 MCP 配置保存，都不会自动授权其后续操作。
 
 ## 下一步
 
-* [了解 Agent 如何使用这些结果](/docs/agents/overview.md)
-* [管理会话和后续任务](/docs/agents/sessions.md)
+* [了解 Agent 如何使用这些结果](../agents/overview.md)
+* [管理会话和后续任务](../agents/sessions.md)
+
+[返回文档目录](../../)

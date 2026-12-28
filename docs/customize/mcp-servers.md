@@ -1,16 +1,3 @@
----
-ContentId: c995fc35-1890-49be-a910-6668fc346384
-DateApproved: 10/23/2026
-SourceRevision: 651cde77fa0c33b1afe1d60e068a8e98c824ef4c
-MetaDescription: 在 Ash 中添加 MCP 服务器，完成受支持的 OAuth 登录，启用并验证工具，区分断开、停用和本地退出。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - MCP
-  - 工具
-  - 数据源
-  - 身份验证
----
 # 连接 MCP 服务器
 
 MCP 让 Ash 调用外部服务器提供的工具，例如读取知识库或查询团队服务。先添加服务器声明，再启用连接，最后用一项范围明确的任务检查实际工具调用。配置中的“已启用”不代表已经连接成功。
@@ -36,7 +23,7 @@ MCP 让 Ash 调用外部服务器提供的工具，例如读取知识库或查�
 | 用户 `config.toml` | 编辑服务器传输方式、显示名称和已有凭据引用 |
 | 图形界面设置中的 **工具**（**Tools**） | 查看当前后端的工具目录、来源和执行要求；不是添加服务器或登录服务器的表单 |
 
-只有复用说明或本地脚本的需求时，可以使用 [Skill](/docs/customize/skills.md)。MCP 适合有独立连接和工具接口的服务。
+只有复用说明或本地脚本的需求时，可以使用 [Skill](skills.md)。MCP 适合有独立连接和工具接口的服务。
 
 ## 在图形界面添加和管理服务器
 
@@ -189,7 +176,7 @@ OAuth 凭据由 Ash 后端保存和更新，不需要手工复制 token 到用�
 
 项目中的 MCP 声明只表达请求，不能授予凭据或执行权限，也不能照搬用户 `user:mcp:...` 声明就自动获得用户服务器的访问权。目录发现权限、安装包的授权、服务器启用以及本次工具批准分别生效。
 
-本地进程沙箱不能约束远端 MCP 服务产生的副作用，服务器自称“只读”也不是 Ash 的授权证明。具体批准语义见[权限与批准](/docs/configure/permissions.md)。
+本地进程沙箱不能约束远端 MCP 服务产生的副作用，服务器自称“只读”也不是 Ash 的授权证明。具体批准语义见[权限与批准](../configure/permissions.md)。
 
 ## 排查问题
 
@@ -208,6 +195,8 @@ OAuth 凭据由 Ash 后端保存和更新，不需要手工复制 token 到用�
 
 ## 下一步
 
-* [查看工具活动](/docs/reference/tools.md)
-* [管理会话与任务](/docs/agents/sessions.md)
-* [检查目录权限和批准](/docs/configure/permissions.md)
+* [查看工具活动](../reference/tools.md)
+* [管理会话与任务](../agents/sessions.md)
+* [检查目录权限和批准](../configure/permissions.md)
+
+[返回文档目录](../../)

@@ -1,10 +1,3 @@
----
-ContentId: 591ef7ae-27d7-4bf7-b331-4d78f42ab895
-DateApproved: 10/23/2026
-SourceRevision: 4c1c0c50ae3c10a639879faa44b2409bcbc8c7f2
-MetaDescription: 在 Ash 桌面应用中框选屏幕、裁剪和标注截图，使用马赛克、复制或保存，并明确选择是否加入聊天。
-MetaSocialImage: ../../og.png
----
 # 截图与标注
 
 截图由预装的 **Snapshot**（截图，`ash.snapshot`）扩展提供。你可以独立复制或保存屏幕图片，也可以从聊天添加图片；代码图片则从编辑器选区生成。
@@ -20,7 +13,7 @@ MetaSocialImage: ../../og.png
 
 按提示处理屏幕访问权限，然后在冻结的屏幕画面上拖动框选区域。选择 **整个屏幕** 可使用完整画面。
 
-默认快捷键为 Windows 和 Linux 的 `Ctrl+Alt+S`，macOS 的 `Control+Command+A`。要修改按键或在 Ash 处于后台时使用，参见[截图快捷键](/docs/configure/keyboard-shortcuts.md)。全局截图默认关闭。
+默认快捷键为 Windows 和 Linux 的 `Ctrl+Alt+S`，macOS 的 `Control+Command+A`。要修改按键或在 Ash 处于后台时使用，参见[截图快捷键](../configure/keyboard-shortcuts.md)。全局截图默认关闭。
 
 如果使用浏览器开发界面，浏览器会先要求选择屏幕、窗口或标签页；完成选择后再编辑截图。浏览器界面不支持桌面全局快捷键。
 
@@ -73,5 +66,7 @@ MetaSocialImage: ../../og.png
 
 ## 下一步
 
-* [排查截图权限和快捷键问题](/docs/support/troubleshooting.md)
-* [开始第一个任务](/docs/getstarted/first-task.md)
+* [排查截图权限和快捷键问题](../support/troubleshooting.md)
+* [开始第一个任务](../getstarted/first-task.md)
+
+[返回文档目录](../../)

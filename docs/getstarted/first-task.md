@@ -1,9 +1,3 @@
----
-ContentId: b0155460-3406-4b02-a260-4bad0fa7c445
-DateApproved: 10/9/2026
-MetaDescription: 从阅读项目开始，在 Ash 中完成一项范围明确的任务，并检查修改和测试结果。
-MetaSocialImage: ../../og.png
----
 # 开始第一个任务
 
 本教程带你完成一次简单的工作流程：打开项目、准备模型、理解代码，然后修改和检查结果。建议使用可以安全试验的项目，并先保存已有工作。
@@ -12,7 +6,7 @@ MetaSocialImage: ../../og.png
 
 你需要已能运行的 Ash 桌面应用或 Ash Code，以及所选模型供应商的有效凭据。模型出现在列表中不代表请求一定可以成功；还需要可用的账号、服务连接和供应商配置。
 
-如果尚未运行应用，先阅读[从源码运行 Ash](/docs/getstarted/run-from-source.md)。
+如果尚未运行应用，先阅读[从源码运行 Ash](run-from-source.md)。
 
 ## 1. 打开要处理的项目
 
@@ -26,7 +20,7 @@ ash
 
 ## 2. 选择模型并让它理解项目
 
-按[配置模型与账号](/docs/configure/models.md)连接服务并选择模型，先完成一次最小连接验证。然后发送一个只读任务：
+按[配置模型与账号](../configure/models.md)连接服务并选择模型，先完成一次最小连接验证。然后发送一个只读任务：
 
 ```text
 解释这个项目如何启动，主要功能在哪里，以及怎样运行测试。
@@ -50,7 +44,7 @@ ash
 
 执行过程中，关注文件修改、命令运行和外部工具调用。遇到批准请求时，阅读具体动作、目标和访问范围，再决定是否允许。
 
-不确定时可以拒绝并补充要求。已经执行的操作不会因为后来拒绝而自动撤销。详见[权限与批准](/docs/configure/permissions.md)。
+不确定时可以拒绝并补充要求。已经执行的操作不会因为后来拒绝而自动撤销。详见[权限与批准](../configure/permissions.md)。
 
 ## 5. 检查结果，再继续
 
@@ -64,8 +58,10 @@ ash
 
 ## 下一步
 
-- [管理会话与任务](/docs/agents/sessions.md)
-- [查看工具活动](/docs/reference/tools.md)
-- [使用 Skills](/docs/customize/skills.md)
-- [检查 Git 更改并提交](/docs/sourcecontrol/overview.md)
-- [排查常见问题](/docs/support/troubleshooting.md)
+- [管理会话与任务](../agents/sessions.md)
+- [查看工具活动](../reference/tools.md)
+- [使用 Skills](../customize/skills.md)
+- [检查 Git 更改并提交](../sourcecontrol/overview.md)
+- [排查常见问题](../support/troubleshooting.md)
+
+[返回文档目录](../../)

@@ -1,15 +1,3 @@
----
-ContentId: 60c07b72-9bc0-40e0-a0b7-067b7f0614f5
-DateApproved: 10/21/2026
-MetaDescription: 一次 Ash diff 点击的性能复盘：合并重复扫描、共享版本化基线、比较 cat-file 与 gix，并用独立窗口验证 p95/p99 和内容正确性。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - Git
-  - Rust
-  - 性能
-  - RPC
----
 # 一次 diff 点击的长尾：Ash 的 Git 性能复盘
 
 在源代码管理的更改列表中点开一个普通文件，右侧 diff 出现得比预期慢。我们沿着这次点击，查了重复扫描、扩展宿主往返、仓库锁、Rust runtime 和 Git 对象读取。最终，一个有界的 `cat-file` 池配合版本化基线共享，降低了这组场景的端到端 p95/p99；最慢的一次点击，又把我们带回了 RPC 链路。
@@ -24,15 +12,10 @@ Keywords:
 
 Ash 的一次点击会经过下面这些逻辑阶段；其中部分文件读取、语法处理可以重叠执行。
 
-```mermaid
-flowchart TD
-    A[点击 SCM 文件] --> B[扩展宿主命令往返]
-    B --> C[Git RPC：调度与仓库访问]
-    C --> D[index 基线与 working 内容]
-    D --> E[文本模型、语法模型与 diff 控件]
-    E --> F[对应文件、差异和语法 token 就绪]
-    F --> G[再经过两次动画帧回调]
-```
+1. 点击源代码管理中的文件，命令经扩展宿主往返。
+2. Git RPC 调度仓库访问，读取暂存区基线与工作文件。
+3. 编辑器建立文本和语法模型，显示对应的文件、差异和语法高亮。
+4. 等待两次动画帧回调。
 
 我们把点击事件的时间作为起点，把对应文件、差异高亮和指定语法 token 就绪后的两次动画帧回调作为终点。这个端点比“Git 已经返回”更接近用户看到内容的时刻，但仍是显示就绪的代理，不是物理屏幕的呈现时间。
 
@@ -164,7 +147,7 @@ Windows 和 Linux 的相关测试目标完成了交叉编译；本轮运行时�
 
 下面的数据包含候选实验与最终复验的逐窗口点击/Git RPC 时长、冷暖样本、暖样本聚合结果和判据。分析脚本使用 Python 标准库，重算暖样本分位数、配对 bootstrap 区间和通过情况。
 
-<a href="./docs/blog/assets/scm-diff-latency-data.json" target="_blank" rel="noopener" download>下载测量数据（JSON）</a> · <a href="./docs/blog/assets/scm-diff-latency-analyze.py" target="_blank" rel="noopener" download>下载复算脚本（Python）</a>
+[测量数据（JSON）](assets/scm-diff-latency-data.json) · [复算脚本（Python）](assets/scm-diff-latency-analyze.py)
 
 将两个文件保存到同一目录后运行：
 
@@ -174,4 +157,6 @@ python3 scm-diff-latency-analyze.py
 
 导出的时长按毫秒保留三位小数，文章中的区间保留一位小数。这些文件用于复算上述两组实验的暖样本点击与 Git RPC 统计。早期阶段实验、锁区间和极端样本的完整 Trace，以及截图和冻结二进制未随文分发。随文文件仅提供统计复算，不包含启动 Ash 并重跑场景的完整基准套件。
 
-日常 Git 操作见[使用 Git 管理代码更改](/docs/sourcecontrol/overview.md)。如果你也遇到类似延迟，复现材料中最有帮助的是具体操作、文件规模、是否首次打开，以及当时是否有外部 Git 操作或未保存内容。
+日常 Git 操作见[使用 Git 管理代码更改](../sourcecontrol/overview.md)。如果你也遇到类似延迟，复现材料中最有帮助的是具体操作、文件规模、是否首次打开，以及当时是否有外部 Git 操作或未保存内容。
+
+[返回文档目录](../../)

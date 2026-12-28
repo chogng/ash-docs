@@ -1,10 +1,3 @@
----
-ContentId: 695572bd-c6d6-4a83-9710-404000344b25
-DateApproved: 10/19/2026
-SourceRevision: 07b3dc0e2512d7163e14068c8d0ce3b6337d76be
-MetaDescription: 使用 Ash SSH 连接 Linux、macOS 或 Windows 项目，准备远端组件，组织同一主机的多个目录，并了解桌面入口、重连和端口转发的限制。
-MetaSocialImage: ../../og.png
----
 # 通过 SSH 连接远端项目
 
 Ash 使用你电脑上的 OpenSSH 连接已有的服务器或开发机。你可以保存主机别名和项目目录，从桌面端打开远端编辑器窗口，或用 `ash remote connect` 打开远端终端界面。本指南介绍准备、连接、退出和故障排查。
@@ -202,7 +195,7 @@ ash remote connections remove --name work
 
 已连接宿主的会话会出现在同一列表中。有多个宿主的会话时，未加入自定义分组的会话按宿主分组。选择会话后，聊天、模型、工具、指令、文件和权限都使用该会话所属宿主；切换会话时，各自未发送的草稿保留原宿主。宿主断开后，重新连接原宿主再继续，不会改为使用本机同名会话。
 
-宿主提供自动化能力时，可以在 **Automations** 的 **Run on** 中选择它，具体步骤见[自动化任务](/docs/agents/automations.md)。断开连接不等于暂停计划或停止运行，重新连接后先检查原宿主上的状态。
+[定时任务](../agents/automations.md)只会列出支持调度的宿主。连接 SSH 后请先核对可用目标。断开连接不会自动停止任务，重新连接后再检查历史记录。
 
 Git 拉取、推送、发布和打开源码等操作取决于所选宿主实际提供的能力。需要远端编辑器、终端或当前不可用的 Git 扩展操作时，按前文打开对应 SSH 编辑器窗口。连接宿主不会把窗口中的所有操作统一切换到该机器。
 
@@ -298,6 +291,8 @@ Git 拉取、推送、发布和打开源码等操作取决于所选宿主实际�
 
 ## 接下来
 
-* 阅读[工作区与项目目录](/docs/editing/workspaces.md)，区分工作区和文件夹。
-* 阅读[终端基础](/docs/terminal/basics.md)，了解桌面终端的常用操作。
-* 阅读[故障排查](/docs/support/troubleshooting.md)，整理需要提供的错误信息。
+* 阅读[工作区与项目目录](../editing/workspaces.md)，区分工作区和文件夹。
+* 阅读[终端基础](../terminal/basics.md)，了解桌面终端的常用操作。
+* 阅读[故障排查](../support/troubleshooting.md)，整理需要提供的错误信息。
+
+[返回文档目录](../../)

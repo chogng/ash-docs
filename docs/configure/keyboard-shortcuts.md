@@ -1,10 +1,3 @@
----
-ContentId: 81a4a2f0-cf0d-45c4-8f2b-6cc245c8b7b4
-DateApproved: 10/23/2026
-SourceRevision: 4c1c0c50ae3c10a639879faa44b2409bcbc8c7f2
-MetaDescription: 按来源、命令或按键查找 Ash 快捷方式，在居中对话框中录制组合键，编辑 JSON，并处理保存和生效问题。
-MetaSocialImage: ../../og.png
----
 # 设置键盘快捷方式
 
 用键盘快捷方式更快地执行常用操作。Ash 提供图形快捷键编辑器和独立的快捷键 JSON 文件；快捷键不写在普通 settings.json 中。
@@ -110,7 +103,7 @@ Ash 可按顺序记录最多四段组合键。例如先按一组键，再松开�
 
 全局快捷键必须是系统支持的单组按键，不能使用连续组合键。若系统或其他应用已占用它，Ash 会显示通知。选择通知中的 **修改快捷键** 可直接打开对应命令。修改失败时，通知可能说明之前的快捷键仍可使用；不要把保存了新绑定理解成全局注册成功。
 
-开始截图后的选区移动、标注和确认按键，参见[截图与标注](/docs/editing/screenshots.md)。
+开始截图后的选区移动、标注和确认按键，参见[截图与标注](../editing/screenshots.md)。
 
 ## 保存失败或没有生效
 
@@ -130,5 +123,7 @@ Ash 可按顺序记录最多四段组合键。例如先按一组键，再松开�
 
 ## 下一步
 
-- [调整设置](/docs/configure/settings.md)
-- [开始第一个任务](/docs/getstarted/first-task.md)
+- [调整设置](settings.md)
+- [开始第一个任务](../getstarted/first-task.md)
+
+[返回文档目录](../../)

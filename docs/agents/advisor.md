@@ -1,16 +1,3 @@
----
-ContentId: 8f17aa42-4b50-4ec1-925c-ef79e2fd84b6
-DateApproved: 10/9/2026
-SourceRevision: 2e6f27585f3fe1676eb1f5ec32c140bed175697c
-MetaDescription: 配置并启用 Ash Advisor，为方案、反复失败和完成证据获取第二意见，了解直接咨询、全局开关、上下文与用量限制。
-MetaSocialImage: ../../og.png
-Keywords:
-  - Ash
-  - Advisor
-  - 顾问
-  - 第二意见
-  - 模型
----
 # 使用 Advisor 获取第二意见
 
 Advisor 让 Ash 向单独选择的模型咨询。主模型负责推进任务，顾问根据已有对话检查假设、比较方案并指出缺少的证据。启用顾问后可以由主模型按需咨询，也可以输入 `/advisor <问题>` 立即提问。
@@ -27,7 +14,7 @@ Advisor 让 Ash 向单独选择的模型咨询。主模型负责推进任务，�
 
 ## 选择模型并启用
 
-先连接后端，配置所需的[模型与账号](/docs/configure/models.md)。顾问选择独立于主模型，不会替换当前工作的模型。
+先连接后端，配置所需的[模型与账号](../configure/models.md)。顾问选择独立于主模型，不会替换当前工作的模型。
 
 ### 桌面工作台
 
@@ -85,7 +72,7 @@ Ash 直接调用已启用的全局顾问模型，不先请求主模型决定是�
 
 主模型收到建议后会继续处理任务。顾问建议不是完成证明；主模型仍需读取必要的代码、运行测试并报告结果。
 
-普通任务和直接咨询都会遵循当前的[权限与批准](/docs/configure/permissions.md)。顾问的建议不能授予执行权限。
+普通任务和直接咨询都会遵循当前的[权限与批准](../configure/permissions.md)。顾问的建议不能授予执行权限。
 
 ## 顾问能看到哪些内容
 
@@ -145,6 +132,8 @@ Ash 直接调用已启用的全局顾问模型，不先请求主模型决定是�
 
 ## 下一步
 
-* [了解 Agent 如何完成任务](/docs/agents/overview.md)
-* [管理会话与任务](/docs/agents/sessions.md)
-* [检查工具活动](/docs/reference/tools.md)
+* [了解 Agent 如何完成任务](overview.md)
+* [管理会话与任务](sessions.md)
+* [检查工具活动](../reference/tools.md)
+
+[返回文档目录](../../)
