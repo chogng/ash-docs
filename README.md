@@ -11,7 +11,7 @@ Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次
 
 ## 使用 Agent
 
-- **对话与任务**　[Agent 概览](docs/agents/overview.md) · [会话与任务](docs/agents/sessions.md) · [定时任务](docs/agents/automations.md) · [Advisor 顾问](docs/agents/advisor.md)
+- **对话与任务**　[Agent 概览](docs/agents/overview.md) · [会话与任务](docs/agents/sessions.md) · [团队与任务派工](docs/agents/workflows.md) · [定时任务](docs/agents/automations.md) · [Advisor 顾问](docs/agents/advisor.md)
 - **模型与权限**　[模型与账号](docs/configure/models.md) · [权限与批准](docs/configure/permissions.md) · [ChatGPT Web 插件](docs/agents/chatgpt.md)
 - **配置 Agent**　[项目与个人指令](docs/customize/instructions.md) · [Skills](docs/customize/skills.md) · [MCP 服务器](docs/customize/mcp-servers.md) · [工具](docs/reference/tools.md)
 
@@ -29,6 +29,10 @@ Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次
 ## 排查问题
 
 - **诊断**　[故障排查](docs/support/troubleshooting.md) · [查看 Agent 调试日志](docs/agents/trace.md)
-- **工程博客**　[一次 diff 点击的性能复盘](docs/blog/scm-diff-latency.md)
+
+## 博客
+
+- [为什么把上下文放进正文](docs/blog/inline-context-references.md)
+- [一次 diff 点击的性能复盘](docs/blog/scm-diff-latency.md)
 
 [Ash 源码](https://github.com/chogng/ash) · [文档仓库](https://github.com/chogng/ash-docs) · [编辑指南](https://github.com/chogng/ash-docs/blob/main/CONTRIBUTING.md)
