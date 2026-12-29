@@ -11,7 +11,7 @@ Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次
 
 ## 使用 Agent
 
-- **对话与任务**　[Agent 概览](docs/agents/overview.md) · [会话与任务](docs/agents/sessions.md) · [团队与任务派工](docs/agents/workflows.md) · [定时任务](docs/agents/automations.md) · [Advisor 顾问](docs/agents/advisor.md)
+- **对话与任务**　[Agent 概览](docs/agents/overview.md) · [会话与任务](docs/agents/sessions.md) · [团队与任务派工](docs/agents/workflows.md) · [定时任务](docs/agents/automations.md) · [Advisor 顾问](docs/agents/advisor.md) · [Knowledge 与 Learning](docs/agents/learning.md)
 - **模型与权限**　[模型与账号](docs/configure/models.md) · [权限与批准](docs/configure/permissions.md) · [ChatGPT Web 插件](docs/agents/chatgpt.md)
 - **配置 Agent**　[项目与个人指令](docs/customize/instructions.md) · [Skills](docs/customize/skills.md) · [MCP 服务器](docs/customize/mcp-servers.md) · [工具](docs/reference/tools.md)
 

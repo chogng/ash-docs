@@ -41,6 +41,8 @@ Ash Code 终端界面：
 
 启用技能不等于立即执行它。需要在当前任务中明确使用时，仍用 `$name` 选择。安装更多技能可从 `/marketplace` 进入；桌面扩展页的顶部搜索框输入普通关键词时，同时搜索 Marketplace 和已安装插件。查看包的来源和权限后再安装；`@skills` 筛选不是市场搜索。
 
+此外，支持 Learning 的 Agent Window 可在 [Knowledge](../agents/learning.md) 中审阅后台提出的文本 Skill。它们需要通过无工具的模拟评价，再由你批准启用；不修改现有 Skill 文件或扩展包。禁用后仍可查看其历史。
+
 ## 创建项目 Skill
 
 1. 在项目根目录创建以下结构：

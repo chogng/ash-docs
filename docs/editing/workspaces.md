@@ -93,7 +93,7 @@
 
 ## 在 Code 中切换项目工作视图
 
-在 Agents 窗口的 Code 中选择项目，在项目的侧边详情区域使用 **Threads** 查看线程、选择 **List view** 或 **Kanban view**，使用 **Context** 查看项目记忆、指令、资料和仓库。通过项目工作流进入 Symphony 排程；与 Issue 关联的执行线程在看板中查看。
+在 Agents 窗口的 Code 中选择项目，在项目的侧边详情区域使用 **Threads** 查看线程、选择 **List view** 或 **Kanban view**，使用 **Context** 查看项目记忆、指令、资料和仓库。通过项目工作流进入 Symphony 排程；与 Issue 关联的执行线程在看板中查看。Chat 项目概览可打开该项目的 [Knowledge](../agents/learning.md)，知识、自动整理及记忆权限按模式和项目区分。
 
 回到先前的 Code 会话时，原编辑器组、标签和未保存修改仍保留。每个项目记住自己的 Threads / Context 选择、列表或看板偏好和详情区域显示状态；Chat 项目的 Overview / Sources 选择另行保留。切换项目只改变所显示的工作集，不会主动停止任务或撤销文件修改。
 
