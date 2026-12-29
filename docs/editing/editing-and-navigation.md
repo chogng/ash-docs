@@ -48,6 +48,12 @@
 
 Design 画布的自动保存、重试和导出步骤见[保存和恢复设计](../creator/design.md)。
 
+## 在代码编辑器中添加评论
+
+普通编辑器支持文件评论。在 Agent Window 的设置中启用实验性的 **Editor comments in the Agent Window**（`chat.experimental.agentsWindowEditorComments`），默认关闭。打开文件并选择一行，在命令面板运行 **Comments: Add Comment**；可用的评论范围取决于当前编辑器和评论提供者。
+
+运行 **View: Show Comments** 查看讨论列表，并按文件、作者或正文筛选。按 Alt+F9 或 Shift+Alt+F9 跳转下一条或上一条讨论，按 Ctrl+Enter（macOS 为 Cmd+Enter）提交回复，Esc 返回编辑器。在 Agent Window 运行 **Comments: Ask Ash About Open File Comments** 可把当前文件未解决的本地评论及位置附到聊天草稿，核对后再发送。Changes、Pull Request 和计划评审保留各自的评论工具，这个试验设置不替代它们。
+
 ## 格式化代码
 
 当前文件的语言支持提供格式化能力时，从命令面板运行 **格式化文档**（**Format Document**）；只处理选中区域时，运行 **格式化选定内容**（**Format Selection**）。只读文件和不支持格式化的语言不能通过这些命令修改。
