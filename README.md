@@ -17,7 +17,7 @@ Ash 把代码编辑、终端和 Agent 对话放在同一个工作区。第一次
 
 ## 创作与协作
 
-- **作品**　[作品、版本和存储](docs/creator/artifacts.md) · [编辑和导出文档](docs/editing/documents.md) · [Design 保存与恢复](docs/creator/design.md) · [Markdown 数学公式](docs/editing/markdown.md)
+- **作品**　[作品、版本和存储](docs/creator/artifacts.md) · [编辑和导出文档](docs/editing/documents.md) · [Design 保存与恢复](docs/creator/design.md) · [Motion 制作与导出](docs/creator/motion.md) · [Markdown 数学公式](docs/editing/markdown.md)
 - **资料与标注**　[读取 PDF 和添加引用](docs/editing/pdf-and-references.md) · [内置浏览器与网站密码](docs/editing/browser.md) · [截图与标注](docs/editing/screenshots.md)
 - **团队协作**　[协作频道与共享笔记](docs/editing/channels.md) · [通话中的共享文档](docs/editing/call-documents.md)
 
