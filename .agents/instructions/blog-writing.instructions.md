@@ -3,7 +3,7 @@ applyTo: 'blogs/**/*.md'
 ---
 # Ash blog writing guidelines
 
-Apply the following guidelines when authoring blog posts on the VS Code website.
+Apply the following guidelines when authoring blog posts on the Ash website.
 
 ## Content framing
 

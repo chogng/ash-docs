@@ -1,12 +1,12 @@
 ---
 name: blog-writer
-description: 'Plan, write, and review VS Code blog posts. ALWAYS use this skill when the user asks to "write a blog post", "draft a blog", "add a blog post for", "review this blog post", or provides a feature/issue/PR to announce on the VS Code blog. For new posts, it proposes an outline and asks clarifying questions first, and does not edit any files until you approve the plan.'
+description: 'Plan, write, and review Ash blog posts. ALWAYS use this skill when the user asks to "write a blog post", "draft a blog", "add a blog post for", "review this blog post", or provides a feature/issue/PR to announce on the Ash blog. For new posts, it proposes an outline and asks clarifying questions first, and does not edit any files until you approve the plan.'
 argument-hint: 'Topic to blog about (or a link to the relevant issue/PR), or a blog post to review.'
 ---
 
 # Write or Review a Blog Post
 
-Help author a new VS Code blog post or review an existing one in the `blogs/` folder. The skill has two modes:
+Help author a new Ash blog post or review an existing one in the `blogs/` folder. The skill has two modes:
 
 * **Write mode** works in two phases: it first **researches the topic and proposes an outline**, then drafts the post **only after you approve**.
 * **Review mode** evaluates an existing draft for clarity, conciseness, and style, and reports concrete suggestions without editing unless asked.
