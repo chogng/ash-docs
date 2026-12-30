@@ -164,7 +164,7 @@ Agents 窗口标题栏的工作区切换器提供 **Chat / Agents** 和 **Code**
 
 ## 打开作品和网站对话
 
-在 **Library（资源库）** 中切换 Artifacts（作品）、Chats（对话）和 Assets（素材）标签；支持 Learning 的宿主还提供 [Knowledge（知识）](../agents/learning.md)。Assets 和 Artifacts 在同一窗口共享 Grid view／List view 布局选择，Chats 始终使用列表。选择[文档](../editing/documents.md)、[设计](../creator/design.md)或表格，也可从聊天卡片重新打开。点击图片打开独立预览标签，支持缩放和浏览匹配列表中的图片。打开 PDF 等有内置阅读器的素材时显示只读原件；打开 PowerPoint 素材则[导入可编辑 Slides 副本](../editing/documents.md#导入-powerpoint-演示文稿)。未绑定会话的作品可在 Chat 模式下先独立编辑，再从作品工具栏选择 **Chat** 发起对话。已打开的作品、图片与 Library 页面共用编辑器组；关闭活动标签时优先切换剩余可见标签，关闭最后一个后可回到保留页面。查看[版本和存储](../creator/artifacts.md)了解备份与恢复。
+在 **Library（资源库）** 中切换 Artifacts（作品）、Chats（对话）和 Assets（素材）标签；支持 Learning 的宿主还提供 [Knowledge（知识）](../agents/learning.md)。Assets 和 Artifacts 在同一窗口共享 Grid view／List view 布局选择，Chats 始终使用列表。选择[文档](../editing/documents.md)、[设计](../creator/design.md)或表格，也可从聊天卡片重新打开。点击图片打开独立预览标签，支持缩放和浏览匹配列表中的图片。打开 PDF 等有内置阅读器的素材时显示只读原件；打开 PowerPoint 素材则[导入可编辑 Slides 副本](../editing/documents.md#导入-powerpoint-演示文稿)。从 Library 打开的作品先在独立编辑区显示，再从工具栏选择 **Show chat** 恢复或发起相关对话；每个对话和独立编辑区分别保留作品标签。已打开的作品、图片与 Library 页面共用编辑器组；关闭活动标签时优先切换剩余可见标签，关闭最后一个后可回到保留页面。查看[版本和存储](../creator/artifacts.md)了解备份与恢复。
 
 安装 [ChatGPT Web 插件](../agents/chatgpt.md)后，右键 **新建聊天** 可访问网站、同步文字对话或导入历史。
 
