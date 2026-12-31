@@ -26,9 +26,30 @@ Library 的 **Assets** 可导入文件或文本、按类型筛选并加入文件
 
 作品编辑器内的素材面板与 Library 浏览状态独立；在画布中点击或拖入图片、文字会插入副本，Docs 可插入图片和文本，Sheets 和 Data 可使用文本或图片剪贴板。
 
-需要提供交付链接时，先[连接 Ash Cloud](../configure/settings.md#连接自己的-ash-cloud)。当前主分支不再提供默认托管分享服务器；未配置服务器时仍可本地导出。从作品或聊天生成作品卡片选择 **Share**，核对预览并选择 **Create and copy link** 才会上传。公开链接默认 7 天到期，可选择其他有效期或 **No expiration**；能访问服务且持有链接的人无需登录即可查看和另存该版本。后续编辑不会自动公开。裁剪后的图片可能仍包含原图数据，分享前检查敏感内容。选择 **Update shared copy** 更新公开副本并保留链接和有效期，或 **Stop sharing** 撤销链接而保留原作品。可用时从 **Export** 导出文件。Design 可以分享页面；Slides 的公开分享不包含演讲者备注。[Motion](motion.md) 分享的是有限的动画预览，不包含原始音视频。
+需要提供交付链接时，先[连接 Ash Cloud](../configure/settings.md#连接自己的-ash-cloud)。当前主分支不再提供默认托管分享服务器；未配置服务器时仍可本地导出。从作品或聊天生成作品卡片选择 **Share**，核对预览并选择 **Create and copy link** 才会上传。公开链接默认 7 天到期，可选择其他有效期或 **No expiration**；能访问服务且持有链接的人无需登录即可查看和另存该版本。后续编辑不会自动公开。裁剪后的图片可能仍包含原图数据，分享前检查敏感内容。选择 **Update shared copy** 更新公开副本并保留链接和有效期，或 **Stop sharing** 撤销链接而保留原作品。也可以独立[导出文件](#导出可交付文件或可编辑源文件)，无需连接分享服务器。Design 可以分享页面；Slides 的公开分享不包含演讲者备注。[Motion](motion.md) 分享的是有限的动画预览，不包含原始音视频。
 
 对已保存的 Ash 原生 Chat，从对话标题旁的 More 菜单选择 **Share chat**，创建只读文本快照（用户消息和最终回复，最多 1 MiB 或 2000 条），不包含完整工具记录、附件文件，也不会随原对话更新。在 Ash Cloud 设置开启 **仅在 Ash 中打开分享的聊天**，可创建携带只读凭据的 `ash://share/` 链接；接收者须安装 Ash 且能访问私有服务端口。先核对快照并仅向预期接收者发送链接。要分享更新后的聊天，先停止旧分享，再创建新链接；用 **Stop sharing** 或命令面板 **Revoke Ash Share Link** 撤销。撤销或过期停止后续下载，但不会收回接收者已另存的副本。
+
+## 导出可交付文件或可编辑源文件
+
+在作品编辑器的 **Properties → Export** 选择格式，再选择 **Export**；也可在 Library 卡片右键菜单或聊天创建卡片的 **Export** 操作中选择格式。导出独立于分享、发布和自动保存，不会切换原作品的保存位置。只支持一种格式的卡片会直接进入该导出操作。
+
+| 作品 | 可选格式 |
+| --- | --- |
+| Docs | DOCX、PDF、Markdown |
+| Sheets、Data | CSV，分别为当前工作表原始单元格和当前数据源的全部原始行；筛选视图不缩小导出范围 |
+| Slides | PPTX、PDF、PNG、Ash source file |
+| Design | SVG、HTML 代码或网站、Ash source file |
+| Whiteboard | PNG、SVG、Ash source file |
+| Motion | MP4、GIF、PNG、SVG、Ash source file |
+
+需要让另一位用户继续编辑 Design、Whiteboard、Slides 或 Motion 时：
+
+1. 选择 **Ash source file (.ash)** 并保存。它是一个单独的 ZIP 格式源文件，不需要手动解压。
+2. 接收者在 **Your library → New → Import Ash file…** 选择该文件，或从 Assets 打开 .ash 文件。
+3. 导入创建新的独立作品及历史，不覆盖发送者的作品；再次导入同一个文件会创建另一份。
+
+源文件包含完整可编辑内容，可能有隐藏图层、交互、演讲者备注、未打开的幻灯片、原始视频与相关素材，不包括撤销栈、历史版本和其他个人资料。分享之前检查这些内容。只需展示时，选择渲染后的图片、PDF、HTML 或视频。导入仅接受当前 .ash 归档格式，不支持把旧目录或散落 JSON 直接作为新源文件打开。若保存冲突导致无法关闭原作品，保护性 **Save a copy** 仍可用于导出恢复副本。
 
 ## 发布站点和分享文件
 

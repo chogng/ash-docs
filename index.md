@@ -23,6 +23,7 @@ title: 文档目录
 - [调试程序](docs/debugging/overview.md)
 - [使用 Git 管理代码更改](docs/sourcecontrol/overview.md)
 - [通过 SSH 连接远端项目](docs/remote/ssh.md)
+- [在手机上继续桌面会话](docs/remote/mobile.md)
 
 ## Agent
 
