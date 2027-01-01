@@ -52,6 +52,7 @@ title: 文档目录
 - [内置浏览器与网站密码](docs/editing/browser.md)
 - [截图与标注](docs/editing/screenshots.md)
 - [协作频道与共享笔记](docs/editing/channels.md)
+- [使用 Meetings 记录会议并跟进任务](docs/editing/meetings.md)
 - [在通话中关联共享文档](docs/editing/call-documents.md)
 
 ## 设置与扩展开发

@@ -113,7 +113,7 @@
 
 ## 转写会议并从纪要创建任务
 
-频道通话支持经参加者同意后的会议转写。开始前，在主持设备的 **Settings → Dictation models** 安装受支持的本地语音模型，并确认桌面通话和 Ash Cloud 服务均支持会议功能。
+频道通话支持经参加者同意后的会议转写。在 Agents 窗口也可从 [Meetings](meetings.md) 进入对应空间频道和会议历史；不需要协作服务器的个人会议使用独立记录。开始前，在主持设备的 **Settings → Dictation models** 安装受支持的本地语音模型，并确认桌面通话和 Ash Cloud 服务均支持会议功能。
 
 1. 有管理权限的成员在通话控件中选择 **Start meeting transcription**，填写会议名称，阅读数据使用说明，再选择 **Agree and start**。
 2. 参加者选择 **Agree** 或 **Decline**；已同意的成员也可以选择 **Withdraw consent**。查看转写状态，等待所需确认完成。主持设备在本地识别通话麦克风音频，不保存音频文件。Ash Cloud 保存文字记录，只有已确认且仍有频道访问权的参加者能读取。
