@@ -19,6 +19,10 @@
 
 寻找已经打开的文件时，在 **Go** 菜单中使用 **Show All Editors**。误关标签后，可从 **File** 菜单执行 **Reopen Closed Editor**。更多文件与代码操作见[编辑文件与导航代码](../editing/editing-and-navigation.md)。
 
+### 在编辑器组中新建标签
+
+在当前主分支的独立 IDE 窗口，如果经常需要新建不同类型的标签，在设置中打开 `workbench.editor.newTabButton`（默认关闭），并启用多标签显示。编辑器标签末尾的 **Add Tab** 菜单可新建未命名文本、Markdown 或聊天标签，桌面还可打开浏览器标签。新标签在该按钮所属的编辑器组末尾打开，最近使用的类型会优先显示。此设置不改变 Agents 窗口的添加标签菜单。
+
 ## 用命令面板找到操作
 
 按 `Ctrl+Shift+P`（macOS：`Cmd+Shift+P`）或 `F1` 打开命令面板，输入名称筛选命令，按 `Enter` 执行。以 `>` 开头的输入用于查找命令。删除这个前缀可以[按文件名查找文件](../editing/editing-and-navigation.md#按文件名找到项目文件)。
